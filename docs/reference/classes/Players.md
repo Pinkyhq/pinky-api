@@ -24,7 +24,7 @@ Service · Not creatable
 | --- | --- |
 | `Instance GetCharacterAppearanceAsync(int userId)` | [Not on Playbay yet](../../guide/services.md); Yields |
 | `Instance GetFriendsAsync(int userId)` | [Not on Playbay yet](../../guide/services.md); Yields |
-| `string GetNameFromUserIdAsync(int userId)` | [Not on Playbay yet](../../guide/services.md); Yields |
+| `string GetNameFromUserIdAsync(int userId)` | Yields |
 | `Instance GetPlayerByUserId(int userId)` |  |
 | `Instance GetPlayerFromCharacter(Instance character)` |  |
 | `Objects GetPlayers()` |  |

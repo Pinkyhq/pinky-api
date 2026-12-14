@@ -8,10 +8,10 @@ Service · Not creatable
 
 | Signature | Notes |
 | --- | --- |
-| `Tuple AwardPoints(int userId, int amount)` | [Not on Playbay yet](../../guide/services.md); Yields |
+| `Tuple AwardPoints(int userId, int amount)` | Yields |
 | `int GetAwardablePoints()` | Deprecated |
-| `int GetGamePointBalance(int userId)` | [Not on Playbay yet](../../guide/services.md); Yields |
-| `int GetPointBalance(int userId)` | [Not on Playbay yet](../../guide/services.md); Yields; Deprecated |
+| `int GetGamePointBalance(int userId)` | Yields |
+| `int GetPointBalance(int userId)` | Yields; Deprecated |
 
 ## Events
 
