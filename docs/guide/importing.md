@@ -39,8 +39,9 @@ One row for each asset that still needs a file: its asset number, its kind, wher
 * **Images** with a numeric asset number have **Choose File...**. Pick a PNG, JPEG, GIF or BMP file. The editor
   checks it right away, with the same rules as images added in the Game Explorer, and converts GIF and BMP files to
   PNG. If the file is refused, the reason appears in its row. **Remove File** takes it back out.
-* **Sounds, meshes and animations**, and addresses that are not plain numbers, can only be skipped for now. The
-  editor does not carry those files in a game yet.
+* **Sounds, meshes and animations**, and addresses that are not plain numbers, can only be skipped here. Once the
+  place is open, add its sounds and meshes in the Game Explorer and point the properties at them (see
+  [A game's content](content.md)).
 * **Skip** marks a row as left without a file, and **Undo Skip** puts it back. **Skip All Remaining** skips every
   row that has no file.
 

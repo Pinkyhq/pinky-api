@@ -9,11 +9,13 @@ like. Scripts set the same properties with the same addresses.
 | Address | What it names |
 |---|---|
 | `rbxasset://<path>` | a file that ships with the engine |
-| `rbxassetid://<number>` | one of Pinky's numbered assets |
+| `rbxassetid://<number>` | one of Pinky's numbered assets, or one of the game's own files |
 | `rbxgameasset://Images/<name>` | one of the game's own images |
+| `rbxgameasset://Sounds/<name>` | one of the game's own sounds |
 
 The numbered assets are content the engine ships, such as the default animations and interface images, numbered
-in Pinky's own numbering.
+in Pinky's own numbering. Numbers from 1,073,741,824 up are the game's own files: the editor numbers each file it
+stores in a game, and an imported mesh's part refers to its files by these numbers.
 
 ## The game's own images
 
@@ -44,10 +46,55 @@ cannot be added, renamed or removed while a play test runs.
 The images travel with the game: inside its game file, in a project folder's `assets/` (each image named by the
 number the game gave it, listed in `assets.tsv`), and in the package published to Playbay.
 
-## Sounds, meshes and animations
+## The game's own meshes
 
-A game cannot carry its own sounds, meshes or animations yet. It can use the engine's built-in content
-(`rbxasset://`) and Pinky's numbered assets.
+A game carries its own meshes as MeshParts. Right-click **Assets** in the Game Explorer and choose **Add Mesh**,
+then pick an FBX or OBJ file. The editor adds a new MeshPart showing the mesh and selects it. To give a mesh to
+MeshParts already in the game, select them and click the folder button in the **MeshId** row of Properties.
+
+* A file over 32 MiB, or a mesh with more than 5,000 triangles, is refused, with the reason in a message.
+* When even the mesh's shortest side is 50 studs or more, the editor offers to resize it so that side is 50 studs.
+  It also asks whether to move the part to the position the file gives the mesh.
+* Several meshes in one file are joined into one. Animation data is not imported, and a part keeps one texture.
+  The editor tells you when it finds any of these.
+* A texture stored inside the file comes along as the part's `TextureID`. A texture the file only names, kept in a
+  separate file, does not; the editor names it in a message.
+* The part's collision shape is made from the mesh to match its `CollisionFidelity`.
+
+The mesh appears in the Game Explorer as `Meshes/<name>`, named after its file (with a number added when the name
+is taken). Its **Insert** adds another MeshPart with the same mesh, texture and size. The part's `MeshId` and
+`TextureID` hold numbered addresses (`rbxassetid://<number>`) of the game's own files, so copies of the part keep
+working when the name changes. Meshes cannot be added while a play test runs.
+
+## The game's own sounds
+
+A game carries its own sounds. Right-click **Assets** in the Game Explorer and choose **Add Sound**: it asks for an
+MP3 file and a name (proposed from the file's name), then **Create**. Each sound is named `Sounds/<name>`, and its
+address is `rbxgameasset://Sounds/<name>`.
+
+* MP3 files (MPEG audio Layer III, at a constant or variable bitrate) are taken. The browser must be able to play
+  the file.
+* A file over 8 MiB or longer than 7 minutes is refused, with the reason in the dialog, for example
+  `Failed to create sound: The sound is longer than 7 minutes`.
+* Only the audio is stored: tags such as the title, the artist or a cover picture are left out.
+* Names follow the same rules as images' names.
+
+**Insert** adds a Sound with its address to the selected object, or to Workspace when there isn't exactly one.
+Or set a Sound's `SoundId` to the address, from Properties or a script:
+
+```lua
+workspace.Bell.Sound.SoundId = "rbxgameasset://Sounds/Chime"
+```
+
+The play button in the **Preview** row under SoundId in Properties plays it in the editor. Rename and Remove From
+Game work as they do for images, and sounds cannot be added, renamed or removed while a play test runs.
+
+Meshes and sounds travel with the game the same way images do.
+
+## Animations
+
+A game cannot carry its own animations yet. It can use the engine's built-in animations (`rbxasset://`) and
+Pinky's numbered assets.
 
 ## When a file is missing
 
