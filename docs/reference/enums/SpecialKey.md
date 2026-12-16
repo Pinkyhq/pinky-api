@@ -1,10 +1,12 @@
 # SpecialKey
 
-| Item | Value |
-| --- | --- |
-| Insert | 0 |
-| Home | 1 |
-| End | 2 |
-| PageUp | 3 |
-| PageDown | 4 |
-| ChatHotkey | 5 |
+A key with a special input action.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| Insert | 0 | The insert key. |
+| Home | 1 | The home key. |
+| End | 2 | The end key. |
+| PageUp | 3 | The page up key. |
+| PageDown | 4 | The page down key. |
+| ChatHotkey | 5 | The shortcut that opens chat. |

@@ -1,5 +1,7 @@
 # UIComponent
 
+A base class for UI constraint and layout classes.
+
 Inherits: [UIBase](UIBase.md) › [Instance](Instance.md)
 
 Not creatable

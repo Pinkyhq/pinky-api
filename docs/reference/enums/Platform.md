@@ -1,24 +1,26 @@
 # Platform
 
-| Item | Value |
-| --- | --- |
-| Windows | 0 |
-| OSX | 1 |
-| IOS | 2 |
-| Android | 3 |
-| XBoxOne | 4 |
-| PS4 | 5 |
-| PS3 | 6 |
-| XBox360 | 7 |
-| WiiU | 8 |
-| NX | 9 |
-| Ouya | 10 |
-| AndroidTV | 11 |
-| Chromecast | 12 |
-| Linux | 13 |
-| SteamOS | 14 |
-| WebOS | 15 |
-| DOS | 16 |
-| BeOS | 17 |
-| UWP | 18 |
-| None | 19 |
+Identifies the client platform.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| Windows | 0 | A desktop operating system. |
+| OSX | 1 | A desktop operating system. |
+| IOS | 2 | A phone or tablet operating system. |
+| Android | 3 | A mobile operating system. |
+| XBoxOne | 4 | A home console. |
+| PS4 | 5 | A home console. |
+| PS3 | 6 | A home console. |
+| XBox360 | 7 | A home console. |
+| WiiU | 8 | A home console. |
+| NX | 9 | A console platform. |
+| Ouya | 10 | A compact game console. |
+| AndroidTV | 11 | A television platform. |
+| Chromecast | 12 | A media streaming device. |
+| Linux | 13 | A desktop operating system. |
+| SteamOS | 14 | A gaming operating system. |
+| WebOS | 15 | A web-based operating system. |
+| DOS | 16 | A disk operating system. |
+| BeOS | 17 | A desktop operating system. |
+| UWP | 18 | A universal application platform. |
+| None | 19 | The client platform is unknown. |

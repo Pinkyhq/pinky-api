@@ -1,18 +1,20 @@
 # ColorSequence
 
+A color gradient defined by a sequence of `ColorSequenceKeypoint` values.
+
 ## Constructors
 
-| Signature | Notes |
-| --- | --- |
-| `ColorSequence ColorSequence.new(Color3 c)` |  |
-| `ColorSequence ColorSequence.new(Color3 c0, Color3 c1)` |  |
-| `ColorSequence ColorSequence.new(Array keypoints)` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `ColorSequence ColorSequence.new(Color3 c)` | Builds a gradient from one color, two endpoint colors, or a list of keypoints. |  |
+| `ColorSequence ColorSequence.new(Color3 c0, Color3 c1)` | Builds a gradient from one color, two endpoint colors, or a list of keypoints. |  |
+| `ColorSequence ColorSequence.new(Array keypoints)` | Builds a gradient from one color, two endpoint colors, or a list of keypoints. |  |
 
 ## Properties
 
-| Signature | Notes |
-| --- | --- |
-| `Array ColorSequence.Keypoints` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `Array ColorSequence.Keypoints` | An array of `ColorSequenceKeypoint` values in ascending order. |  |
 
 ## Operators
 

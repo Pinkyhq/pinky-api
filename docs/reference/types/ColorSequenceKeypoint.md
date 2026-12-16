@@ -1,17 +1,19 @@
 # ColorSequenceKeypoint
 
+A color and time value that represents a keypoint in a `ColorSequence`.
+
 ## Constructors
 
-| Signature | Notes |
-| --- | --- |
-| `ColorSequenceKeypoint ColorSequenceKeypoint.new(float time, Color3 color)` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `ColorSequenceKeypoint ColorSequenceKeypoint.new(float time, Color3 color)` | Creates a keypoint at the given time with the supplied color. |  |
 
 ## Properties
 
-| Signature | Notes |
-| --- | --- |
-| `float ColorSequenceKeypoint.Time` |  |
-| `Color3 ColorSequenceKeypoint.Value` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `float ColorSequenceKeypoint.Time` | The relative time at which the keypoint is located. |  |
+| `Color3 ColorSequenceKeypoint.Value` | The `Color3` value at this point in the gradient. |  |
 
 ## Operators
 

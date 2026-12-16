@@ -1,9 +1,11 @@
 # SaveFilter
 
+Selects which parts of a place to save.
+
 Deprecated
 
-| Item | Value |
-| --- | --- |
-| SaveWorld | 0 |
-| SaveGame | 1 |
-| SaveAll | 2 |
+| Item | Value | Description |
+| --- | --- | --- |
+| SaveWorld | 0 | Saves only the world-related data. |
+| SaveGame | 1 | Saves only the game-related data. |
+| SaveAll | 2 | Saves all data, including both world and game-related information. |

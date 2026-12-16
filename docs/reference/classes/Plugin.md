@@ -1,14 +1,16 @@
 # Plugin
 
+An editor extension that can add controls such as toolbar buttons.
+
 Inherits: [Instance](Instance.md)
 
 Not creatable
 
 ## Properties
 
-| Name | Type | Scripts | Notes |
-| --- | --- | --- | --- |
-| CollisionEnabled | bool | read only |  |
-| GridSize | float | read only |  |
+| Name | Type | Scripts | Description | Notes |
+| --- | --- | --- | --- | --- |
+| CollisionEnabled | bool | read only | Whether collision checking is enabled in the editor. |  |
+| GridSize | float | read only | Returns the editor's grid snapping increment. |  |
 
 Inherited members are listed on [Instance](Instance.md).

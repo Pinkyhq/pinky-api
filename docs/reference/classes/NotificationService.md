@@ -1,5 +1,7 @@
 # NotificationService
 
+Manages notifications for players.
+
 Inherits: [Instance](Instance.md)
 
 Service · Not creatable

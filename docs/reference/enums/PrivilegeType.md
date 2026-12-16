@@ -1,11 +1,13 @@
 # PrivilegeType
 
+A user's access level on a personal server.
+
 Deprecated
 
-| Item | Value |
-| --- | --- |
-| Banned | 0 |
-| Visitor | 10 |
-| Member | 128 |
-| Admin | 240 |
-| Owner | 255 |
+| Item | Value | Description |
+| --- | --- | --- |
+| Banned | 0 | Denied access. |
+| Visitor | 10 | Visitor access. |
+| Member | 128 | Member access. |
+| Admin | 240 | Administrative access. |
+| Owner | 255 | Full owner access. |

@@ -1,64 +1,66 @@
 # Globals
 
+Scripts can use these functions and values to work with the game, manage execution, and inspect data.
+
 Every script reaches these names without a prefix.
 
 ## Functions
 
-| Signature | Notes |
-| --- | --- |
-| `Tuple assert(value [, message])` |  |
-| `number collectgarbage("count")` |  |
-| `void delay(delayTime, callback)` | Also `Delay` (deprecated) |
-| `void dofile(filename)` | Not available; Deprecated |
-| `number elapsedTime()` | Also `ElapsedTime` (deprecated) |
-| `void error(message [, level])` |  |
-| `number gcinfo()` |  |
-| `table getfenv([f])` |  |
-| `value getmetatable(object)` |  |
-| `Instance Instance.new(className [, parent])` |  |
-| `function ipairs(t)` |  |
-| `void load(func [, chunkname])` | Not available; Deprecated |
-| `table LoadLibrary(name)` | Deprecated |
-| `void loadstring(string [, chunkname])` | Not available |
-| `userdata newproxy([addMetatable])` |  |
-| `Tuple next(table [, index])` |  |
-| `function pairs(t)` |  |
-| `bool pcall(f, ...)` | Also `ypcall` |
-| `void print(...)` |  |
-| `void printidentity([prefix])` | Deprecated |
-| `bool rawequal(a, b)` |  |
-| `value rawget(table, index)` |  |
-| `table rawset(table, index, value)` |  |
-| `value require(module)` |  |
-| `Tuple select(index, ...)` |  |
-| `function setfenv(f, table)` |  |
-| `table setmetatable(table, metatable)` |  |
-| `void spawn(callback)` | Also `Spawn` (deprecated) |
-| `Instance stats()` | Deprecated; Also `Stats` (deprecated) |
-| `number tick()` |  |
-| `number time()` |  |
-| `number tonumber(e [, base])` |  |
-| `string tostring(e)` |  |
-| `string type(v)` |  |
-| `string typeof(v)` |  |
-| `Tuple unpack(list [, i [, j]])` |  |
-| `Instance UserSettings()` |  |
-| `string version()` | Deprecated; Also `Version` (deprecated) |
-| `Tuple wait([seconds])` | Also `Wait` (deprecated) |
-| `void warn(...)` |  |
-| `bool xpcall(f, err)` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `Tuple assert(value [, message])` | Throws an error if the provided `value` resolves to `false` or `nil`. |  |
+| `number collectgarbage("count")` | Reports memory use in kilobytes for the only supported option, `count`. |  |
+| `void delay(delayTime, callback)` | Schedules a callback to run after at least the specified number of seconds. | Also `Delay` (deprecated) |
+| `void dofile(filename)` | Raises an error because scripts cannot execute files by name. | Not available; Deprecated |
+| `number elapsedTime()` | Returns a running clock in seconds with an arbitrary starting point. | Also `ElapsedTime` (deprecated) |
+| `void error(message [, level])` | Halts thread execution and throws an error. |  |
+| `number gcinfo()` | Returns the total memory heap size in kilobytes. |  |
+| `table getfenv([f])` | Returns the environment of the specified function or stack level. |  |
+| `value getmetatable(object)` | Returns the metatable of the given value. |  |
+| `Instance Instance.new(className [, parent])` | Creates an instance of the named class and optionally assigns a parent. |  |
+| `function ipairs(t)` | Iterates over consecutive integer keys starting at one and stops at the first missing value. |  |
+| `void load(func [, chunkname])` | Raises an error because loading code from a reader function is unavailable. | Not available; Deprecated |
+| `table LoadLibrary(name)` | Loads a built-in script library by name. | Deprecated |
+| `void loadstring(string [, chunkname])` | Represents compilation of a string into a function, which is unavailable to game scripts. | Not available |
+| `userdata newproxy([addMetatable])` | Creates a blank `userdata`, with the option for it to have a metatable. |  |
+| `Tuple next(table [, index])` | Returns the next key and value in a table, or `nil` at the end. |  |
+| `function pairs(t)` | Returns an iterator over the key and value pairs in a table. |  |
+| `bool pcall(f, ...)` | Runs the provided function and catches any error it throws, returning the function's success and its results. | Also `ypcall` |
+| `void print(...)` | Prints all provided values to the output. |  |
+| `void printidentity([prefix])` | Prints the execution identity of the calling thread with an optional prefix. | Deprecated |
+| `bool rawequal(a, b)` | Returns whether `v1` is equal to `v2`, bypassing their metamethods. |  |
+| `value rawget(table, index)` | Reads a table entry without invoking a metamethod. |  |
+| `table rawset(table, index, value)` | Writes a table entry without invoking a metamethod. |  |
+| `value require(module)` | Runs a `ModuleScript` if needed and returns its cached result. |  |
+| `Tuple select(index, ...)` | Returns the arguments starting at the specified index, or the argument count for a hash sign. |  |
+| `function setfenv(f, table)` | Sets the given function's environment. |  |
+| `table setmetatable(table, metatable)` | Sets the given table's metatable. |  |
+| `void spawn(callback)` | Schedules a function to run in a separate thread. | Also `Spawn` (deprecated) |
+| `Instance stats()` | Returns the service that provides engine statistics. | Deprecated; Also `Stats` (deprecated) |
+| `number tick()` | Returns the local wall clock in seconds since the epoch. |  |
+| `number time()` | Returns the accumulated simulation time in seconds. |  |
+| `number tonumber(e [, base])` | Returns the provided value converted to a number, or `nil` if impossible. |  |
+| `string tostring(e)` | Converts the supplied value to a string. |  |
+| `string type(v)` | Returns the basic type of the provided object. |  |
+| `string typeof(v)` | Returns a type name that distinguishes engine values such as `Vector3` and `Instance`. |  |
+| `Tuple unpack(list [, i [, j]])` | Returns the elements in the specified range as separate results. |  |
+| `Instance UserSettings()` | Returns the object that holds the player's settings. |  |
+| `string version()` | Returns the engine version as a string. | Deprecated; Also `Version` (deprecated) |
+| `Tuple wait([seconds])` | Suspends the thread for at least the requested delay and returns the elapsed time and the heartbeat clock in seconds. | Also `Wait` (deprecated) |
+| `void warn(...)` | Writes the supplied values to the output as a warning. |  |
+| `bool xpcall(f, err)` | Calls a function in protected mode and uses the supplied handler to process an error. |  |
 
 ## Values
 
-| Signature | Notes |
-| --- | --- |
-| `table _G` |  |
-| `string _VERSION` |  |
-| `Enums Enum` |  |
-| `Instance game` | Also `Game` (deprecated) |
-| `Instance script` |  |
-| `table shared` |  |
-| `Instance workspace` | Also `Workspace` (deprecated) |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `table _G` | A table that is shared between all scripts of the same context level. |  |
+| `string _VERSION` | The interpreter's version string. |  |
+| `Enums Enum` | Provides access to enum types and their items. |  |
+| `Instance game` | The `DataModel` at the root of the place's object tree. | Also `Game` (deprecated) |
+| `Instance script` | The script or module executing this code. |  |
+| `table shared` | A table shared between all code running at the same execution context level. |  |
+| `Instance workspace` | The `Workspace` service that holds the game world. | Also `Workspace` (deprecated) |
 
 ## Libraries and data types
 

@@ -1,7 +1,9 @@
 # ExplosionType
 
-| Item | Value |
-| --- | --- |
-| NoCraters | 0 |
-| Craters | 1 |
-| CratersAndDebris | 2 |
+Determines whether an `Explosion` creates craters when it detonates.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| NoCraters | 0 | Explosion does not generate craters. |
+| Craters | 1 | Explosion generates craters. |
+| CratersAndDebris | 2 | Digs the same terrain crater as `Craters`. |

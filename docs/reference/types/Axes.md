@@ -1,24 +1,26 @@
 # Axes
 
+A set of axes used by `ArcHandles` to choose which rotations are available.
+
 ## Constructors
 
-| Signature | Notes |
-| --- | --- |
-| `Axes Axes.new(Axis/NormalId, Axis/NormalId, ...)` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `Axes Axes.new(Axis/NormalId, Axis/NormalId, ...)` | Builds a set of axes from axis or face identifiers. |  |
 
 ## Properties
 
-| Signature | Notes |
-| --- | --- |
-| `bool Axes.X` |  |
-| `bool Axes.Y` |  |
-| `bool Axes.Z` |  |
-| `bool Axes.Top` |  |
-| `bool Axes.Bottom` |  |
-| `bool Axes.Left` |  |
-| `bool Axes.Right` |  |
-| `bool Axes.Back` |  |
-| `bool Axes.Front` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `bool Axes.X` | Whether the X axis is enabled. |  |
+| `bool Axes.Y` | Whether the Y axis is enabled. |  |
+| `bool Axes.Z` | Whether the Z axis is enabled. |  |
+| `bool Axes.Top` | Whether the top face is included. |  |
+| `bool Axes.Bottom` | Whether the bottom face is included. |  |
+| `bool Axes.Left` | Whether the left face is included. |  |
+| `bool Axes.Right` | Whether the right face is included. |  |
+| `bool Axes.Back` | Whether the back face is included. |  |
+| `bool Axes.Front` | Whether the front face is included. |  |
 
 ## Operators
 

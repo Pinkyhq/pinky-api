@@ -1,5 +1,7 @@
 # Visit
 
+An internal service for game visits.
+
 Inherits: [Instance](Instance.md)
 
 Service · Not creatable

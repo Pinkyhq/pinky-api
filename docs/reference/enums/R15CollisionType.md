@@ -1,6 +1,8 @@
 # R15CollisionType
 
-| Item | Value |
-| --- | --- |
-| OuterBox | 0 |
-| InnerBox | 1 |
+Determines the collision bounds of a fifteen-part character.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| OuterBox | 0 | Dynamically sized collision boxes based on mesh sizes. |
+| InnerBox | 1 | Uses fixed-size inner collision boxes. |

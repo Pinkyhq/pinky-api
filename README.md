@@ -20,9 +20,10 @@ in Lua 5.1 and published on Playbay.
 ## Reference
 
 The [scripting reference](docs/reference/index.md) lists everything a game's scripts can reach: every class, enum
-and data type, the Lua libraries and the globals, with each member's signature. A member's notes say when it does
-not work as declared yet, for example a service Playbay does not offer. The pages are generated from the engine, so
-they list what scripts reach in the current build.
+and data type, the Lua libraries and the globals, with each member's signature and a short description. A member's
+notes say when it does not work as declared yet, for example a service Playbay does not offer. The pages are
+generated from the engine, so they list what scripts reach in the current build. The descriptions are adapted from
+the Roblox Creator Documentation under CC BY 4.0 ([NOTICE](NOTICE)).
 
 ---
 

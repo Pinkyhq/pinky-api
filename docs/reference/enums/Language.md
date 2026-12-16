@@ -1,5 +1,7 @@
 # Language
 
-| Item | Value |
-| --- | --- |
-| Default | 0 |
+Selects the language setting.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| Default | 0 | Uses the default language. |

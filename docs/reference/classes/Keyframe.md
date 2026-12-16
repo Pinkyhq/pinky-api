@@ -1,19 +1,21 @@
 # Keyframe
 
+A `Keyframe` holds the `Pose` applied to joints in a `Model` at a given point of time in an animation.
+
 Inherits: [Instance](Instance.md)
 
 ## Properties
 
-| Name | Type | Scripts | Notes |
-| --- | --- | --- | --- |
-| Time | float | read and write |  |
+| Name | Type | Scripts | Description | Notes |
+| --- | --- | --- | --- | --- |
+| Time | float | read and write | The `Keyframe` time position (in seconds) in an animation. |  |
 
 ## Functions
 
-| Signature | Notes |
-| --- | --- |
-| `void AddPose(Instance pose)` |  |
-| `Objects GetPoses()` |  |
-| `void RemovePose(Instance pose)` |  |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `void AddPose(Instance pose)` | Adds a `Pose` to the `Keyframe` by parenting it to the keyframe. |  |
+| `Objects GetPoses()` | Returns an array of the poses in this keyframe. |  |
+| `void RemovePose(Instance pose)` | Removes a `Pose` from the `Keyframe` by setting its `Instance.Parent` to `nil`. |  |
 
 Inherited members are listed on [Instance](Instance.md).

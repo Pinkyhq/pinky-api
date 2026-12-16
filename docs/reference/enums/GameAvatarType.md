@@ -1,7 +1,9 @@
 # GameAvatarType
 
-| Item | Value |
-| --- | --- |
-| R6 | 0 |
-| R15 | 1 |
-| PlayerChoice | 2 |
+Specifies the character rig for players joining the game.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| R6 | 0 | Uses a six-part body. |
+| R15 | 1 | Uses a fifteen-part body. |
+| PlayerChoice | 2 | Uses the player's preferred rig. |

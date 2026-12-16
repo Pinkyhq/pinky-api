@@ -1,8 +1,10 @@
 # Status
 
+Identifies a character status.
+
 Deprecated
 
-| Item | Value |
-| --- | --- |
-| Poison (deprecated) | 0 |
-| Confusion (deprecated) | 1 |
+| Item | Value | Description |
+| --- | --- | --- |
+| Poison (deprecated) | 0 | The poisoned state. |
+| Confusion (deprecated) | 1 | The confused state. |

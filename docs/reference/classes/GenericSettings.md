@@ -1,5 +1,7 @@
 # GenericSettings
 
+The abstract class for settings database classes.
+
 Inherits: [ServiceProvider](ServiceProvider.md) › [Instance](Instance.md)
 
 Not creatable

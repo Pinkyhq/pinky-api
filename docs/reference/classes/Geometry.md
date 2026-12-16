@@ -1,5 +1,7 @@
 # Geometry
 
+A service for internal geometry operations.
+
 Inherits: [Instance](Instance.md)
 
 Service · Not creatable

@@ -1,6 +1,8 @@
 # DialogBehaviorType
 
-| Item | Value |
-| --- | --- |
-| SinglePlayer | 0 |
-| MultiplePlayers | 1 |
+Controls whether multiple people can use this dialog, or only one person at a time can use it.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| SinglePlayer | 0 | Only one player can interact with this dialog at a time. |
+| MultiplePlayers | 1 | Multiple players can simultaneously interact with this dialog. |

@@ -1,5 +1,7 @@
 # PluginManager
 
+Manages editor extensions.
+
 Inherits: [Instance](Instance.md)
 
 Not creatable

@@ -1,6 +1,8 @@
 # UIStyle
 
-| Item | Value |
-| --- | --- |
-| RibbonBar | 0 |
-| SystemMenu | 1 |
+The arrangement of editor commands.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| RibbonBar | 0 | Groups commands in a ribbon. |
+| SystemMenu | 1 | Uses system menus. |

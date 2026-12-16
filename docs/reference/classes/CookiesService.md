@@ -1,5 +1,7 @@
 # CookiesService
 
+Manages HTTP cookies.
+
 Inherits: [Instance](Instance.md)
 
 Service · Not creatable

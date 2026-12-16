@@ -1,41 +1,43 @@
 # Mouse
 
+Provides pointer position, target, and button events.
+
 Inherits: [Instance](Instance.md)
 
 Not creatable
 
 ## Properties
 
-| Name | Type | Scripts | Notes |
-| --- | --- | --- | --- |
-| Hit | CoordinateFrame | read only |  |
-| Icon | Content | read and write |  |
-| Origin | CoordinateFrame | read only |  |
-| Target | Object | read only |  |
-| TargetFilter | Object | read and write |  |
-| TargetSurface | NormalId | read only |  |
-| UnitRay | Ray | read only |  |
-| ViewSizeX | int | read only |  |
-| ViewSizeY | int | read only |  |
-| X | int | read only |  |
-| Y | int | read only |  |
-| hit | CoordinateFrame | read only | Deprecated: use Hit |
-| target | Object | read only | Deprecated: use Target |
+| Name | Type | Scripts | Description | Notes |
+| --- | --- | --- | --- | --- |
+| Hit | CoordinateFrame | read only | The `CFrame` of the mouse's position in 3D space. |  |
+| Icon | Content | read and write | The content ID of the image used as the `Mouse` icon. |  |
+| Origin | CoordinateFrame | read only | A `CFrame` positioned at the `Workspace.CurrentCamera` and oriented toward the mouse's 3D position. |  |
+| Target | Object | read only | The object in 3D space the `Mouse` is pointing to. |  |
+| TargetFilter | Object | read and write | Determines an object (and its descendants) to be ignored when determining `Mouse.Hit` and `Mouse.Target`. |  |
+| TargetSurface | NormalId | read only | Indicates the `NormalId` of the `BasePart` surface at which the mouse is pointing. |  |
+| UnitRay | Ray | read only | A `Ray` directed toward the mouse's world position, originating from the `Workspace.CurrentCamera` world position. |  |
+| ViewSizeX | int | read only | Describes the width of the game window in pixels. |  |
+| ViewSizeY | int | read only | Describes the height of the game window in pixels. |  |
+| X | int | read only | Describes the X (horizontal) component of the mouse's position on the screen. |  |
+| Y | int | read only | Describes the Y (vertical) component of the mouse's screen position. |  |
+| hit | CoordinateFrame | read only | Another name for `Hit`. | Deprecated: use Hit |
+| target | Object | read only | Another name for `Target`. | Deprecated: use Target |
 
 ## Events
 
-| Signature | Notes |
-| --- | --- |
-| `event Button1Down()` |  |
-| `event Button1Up()` |  |
-| `event Button2Down()` |  |
-| `event Button2Up()` |  |
-| `event Idle()` |  |
-| `event KeyDown(string key)` | Deprecated: use UserInputService.InputBegan |
-| `event KeyUp(string key)` | Deprecated: use UserInputService.InputEnded |
-| `event Move()` |  |
-| `event WheelBackward()` |  |
-| `event WheelForward()` |  |
-| `event keyDown(string key)` | Deprecated: use UserInputService.InputBegan |
+| Signature | Description | Notes |
+| --- | --- | --- |
+| `event Button1Down()` | Fires when the left mouse button is pressed. |  |
+| `event Button1Up()` | Fires when the left mouse button is released. |  |
+| `event Button2Down()` | Fires when the right mouse button is pressed. |  |
+| `event Button2Up()` | Fires when the right mouse button is released. |  |
+| `event Idle()` | Fired during every heartbeat that the mouse isn't being passed to another mouse event. |  |
+| `event KeyDown(string key)` | Fires when a Key is pressed. | Deprecated: use UserInputService.InputBegan |
+| `event KeyUp(string key)` | Fires when a Key is released. | Deprecated: use UserInputService.InputEnded |
+| `event Move()` | Fires when the mouse is moved. |  |
+| `event WheelBackward()` | Fires when the mouse wheel scrolls backward. |  |
+| `event WheelForward()` | Fires when the mouse wheel is scrolled forwards. |  |
+| `event keyDown(string key)` | Another name for `KeyDown`. | Deprecated: use UserInputService.InputBegan |
 
 Inherited members are listed on [Instance](Instance.md).

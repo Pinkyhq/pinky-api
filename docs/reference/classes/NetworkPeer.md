@@ -1,5 +1,7 @@
 # NetworkPeer
 
+The `NetworkPeer` object is the most basic class of the network objects.
+
 Inherits: [Instance](Instance.md)
 
 Not creatable

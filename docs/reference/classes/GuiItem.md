@@ -1,5 +1,7 @@
 # GuiItem
 
+A base class for interface items.
+
 Inherits: [Instance](Instance.md)
 
 Not creatable

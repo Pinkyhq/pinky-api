@@ -1,27 +1,29 @@
 # GameSettings
 
+Settings for the game's chat, input, audio, and video capture.
+
 Inherits: [Instance](Instance.md)
 
 Service
 
 ## Properties
 
-| Name | Type | Scripts | Notes |
-| --- | --- | --- | --- |
-| AdditionalCoreIncludeDirs | string | read and write |  |
-| BubbleChatLifetime | float | read and write |  |
-| BubbleChatMaxBubbles | int | read and write |  |
-| ChatHistory | int | read and write |  |
-| ChatScrollLength | int | read and write |  |
-| CollisionSoundEnabled | bool | read and write | Deprecated |
-| CollisionSoundVolume | float | read and write | Deprecated |
-| HardwareMouse | bool | read and write |  |
-| MaxCollisionSounds | int | read and write | Deprecated |
-| OverrideStarterScript | string | read and write | Does nothing |
-| ReportAbuseChatHistory | int | read and write |  |
-| SoftwareSound | bool | read and write |  |
-| SoundEnabled | bool | read and write |  |
-| VideoCaptureEnabled | bool | read and write |  |
-| VideoQuality | VideoQualitySettings | read and write |  |
+| Name | Type | Scripts | Description | Notes |
+| --- | --- | --- | --- | --- |
+| AdditionalCoreIncludeDirs | string | read and write | Additional directories to search for built-in scripts. |  |
+| BubbleChatLifetime | float | read and write | How long a chat bubble stays visible. |  |
+| BubbleChatMaxBubbles | int | read and write | The maximum number of chat bubbles to display. |  |
+| ChatHistory | int | read and write | The amount of chat history to retain. |  |
+| ChatScrollLength | int | read and write | The length of the scrolling chat log. |  |
+| CollisionSoundEnabled | bool | read and write | Whether collisions can produce sounds. | Deprecated |
+| CollisionSoundVolume | float | read and write | The volume of collision sounds. | Deprecated |
+| HardwareMouse | bool | read and write | Whether to use a hardware mouse cursor. |  |
+| MaxCollisionSounds | int | read and write | The maximum number of concurrent collision sounds. | Deprecated |
+| OverrideStarterScript | string | read and write | The override for the startup script. | Does nothing |
+| ReportAbuseChatHistory | int | read and write | The amount of chat history to include in an abuse report. |  |
+| SoftwareSound | bool | read and write | Whether to use software sound processing. |  |
+| SoundEnabled | bool | read and write | Whether sound playback is enabled. |  |
+| VideoCaptureEnabled | bool | read and write | Whether video recording is enabled. |  |
+| VideoQuality | VideoQualitySettings | read and write | The quality setting for recorded video. |  |
 
 Inherited members are listed on [Instance](Instance.md).

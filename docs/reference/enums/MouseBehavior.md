@@ -1,7 +1,9 @@
 # MouseBehavior
 
-| Item | Value |
-| --- | --- |
-| Default | 0 |
-| LockCenter | 1 |
-| LockCurrentPosition | 2 |
+Sets the user's mouse behavior.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| Default | 0 | The mouse moves freely around the user's screen. |
+| LockCenter | 1 | The mouse is locked and cannot move from the center of the user's screen. |
+| LockCurrentPosition | 2 | The mouse is locked and cannot move from its current position on the user's screen at the time of locking. |

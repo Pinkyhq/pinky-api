@@ -1,5 +1,7 @@
 # Scripting reference
 
+Use this reference to look up classes, enum values, data types, global names, and library functions available to scripts.
+
 Each page lists the members a game's scripts can reach. A member's notes say when it does not work as declared:
 
 - **Not built yet**: the member is declared, but does not work yet.

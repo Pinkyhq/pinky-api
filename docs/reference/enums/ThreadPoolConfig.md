@@ -1,15 +1,17 @@
 # ThreadPoolConfig
 
-| Item | Value |
-| --- | --- |
-| Auto | 0 |
-| Threads1 | 1 |
-| Threads2 | 2 |
-| Threads3 | 3 |
-| Threads4 | 4 |
-| Threads8 | 8 |
-| Threads16 | 16 |
-| PerCore1 | 101 |
-| PerCore2 | 102 |
-| PerCore3 | 103 |
-| PerCore4 | 104 |
+Thread pooling scheme for the task scheduler.
+
+| Item | Value | Description |
+| --- | --- | --- |
+| Auto | 0 | Let task scheduler make a decision internally. |
+| Threads1 | 1 | Utilize 1 worker thread, ignore the physical CPU core count. |
+| Threads2 | 2 | Utilize 2 worker threads, ignore the physical CPU core count. |
+| Threads3 | 3 | Utilize 3 worker threads, ignore the physical CPU core count. |
+| Threads4 | 4 | Utilize 4 worker threads, ignore the physical CPU core count. |
+| Threads8 | 8 | Utilize 8 worker threads, ignore the physical CPU core count. |
+| Threads16 | 16 | Utilize 16 worker threads, ignore the physical CPU core count. |
+| PerCore1 | 101 | Utilize 1 worker thread per available physical CPU core. |
+| PerCore2 | 102 | Utilize 2 worker threads per available physical CPU core. |
+| PerCore3 | 103 | Utilize 3 worker threads per available physical CPU core. |
+| PerCore4 | 104 | Utilize 4 worker threads per available physical CPU core. |
