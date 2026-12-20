@@ -64,6 +64,11 @@ DataStoreService works only in the room; on a player's computer every call fails
 `DataStore can't be accessed from client`. A game's data is kept in Playbay's saves for that game. In the editor's
 play tests data stores are not available (see [Services](services.md)).
 
+If a room stops unexpectedly, it starts again from its last checkpoint, at most a few seconds old, and its scripts run
+those seconds again. An `UpdateAsync`, `IncrementAsync` or `SetAsync` made in them can then happen twice. For an
+action that must happen only once, such as paying out a prize, store an id of the action with the value, and do
+nothing in `UpdateAsync` when the id is already there.
+
 ## Player data
 
 Each player also has data of their own in each game, read and written with `Player:SaveNumber`, `SaveString`,
@@ -71,7 +76,8 @@ Each player also has data of their own in each game, read and written with `Play
 
 * A player's data starts loading when they join. `Player.DataReady` turns true once it has loaded, and
   `WaitForDataReady` waits for that; until then every Save and Load method fails with
-  `Data for player not yet loaded, wait for DataReady`. A player whose data cannot be read starts with none.
+  `Data for player not yet loaded, wait for DataReady`. A player whose data cannot be
+  read starts with none, and nothing they save in that visit replaces what is stored.
 * The data is saved when the player leaves, after `Players.PlayerRemoving` has run, so saves made there are kept.
 * A guest starts with no data, and nothing is kept for them.
 * Data that takes more than 64 KiB as stored is not saved. An instance is stored as a model, so keep saved

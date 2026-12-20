@@ -11,7 +11,7 @@ Service · Not creatable
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `Instance GetDeveloperProductsAsync()` | Requests information about products sold in the game. | [Not on Playbay yet](../../guide/services.md); Yields |
-| `Dictionary GetProductInfo(int assetId, InfoType infoType)` | Requests product information for the given asset ID. | [Not on Playbay yet](../../guide/services.md); Yields |
+| `Dictionary GetProductInfo(int assetId, InfoType infoType)` | Requests product information for the given asset ID. | Yields |
 | `bool PlayerOwnsAsset(Instance player, int assetId)` | Returns whether the given user has the given asset. | Yields |
 | `void PromptGamePassPurchase(Instance player, int gamePassId)` | Requests a purchase prompt for a pass. The request fails because purchases are unavailable. |  |
 | `void PromptProductPurchase(Instance player, int productId, bool equipIfPurchased, CurrencyType currencyType)` | Requests a purchase prompt for a product. The request fails because purchases are unavailable. |  |

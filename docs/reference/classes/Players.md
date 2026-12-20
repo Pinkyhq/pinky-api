@@ -24,7 +24,7 @@ Service · Not creatable
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `Instance GetCharacterAppearanceAsync(int userId)` | Requests a model containing the items worn by the player. | [Not on Playbay yet](../../guide/services.md); Yields |
+| `Instance GetCharacterAppearanceAsync(int userId)` | Requests a model containing the items worn by the player. | Yields |
 | `Instance GetFriendsAsync(int userId)` | Requests a list of the user's friends. | [Not on Playbay yet](../../guide/services.md); Yields |
 | `string GetNameFromUserIdAsync(int userId)` | Looks up the display name associated with the player's numeric ID. | Yields |
 | `Instance GetPlayerByUserId(int userId)` | Returns the `Player` with the given `Player.UserId` if they are in-game. |  |
