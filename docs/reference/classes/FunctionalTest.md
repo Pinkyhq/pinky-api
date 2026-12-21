@@ -14,10 +14,10 @@ Inherits: [Instance](Instance.md)
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `void Error(string message = "")` | Prints a red failure message to the output and signals test completion. |  |
+| `void Error(string message = "")` | Records a failed check and reports the error in Output. |  |
 | `void Failed(string message = "")` | Reports a test failure in the output. |  |
-| `void Pass(string message = "")` | Records a successful test result and signals test completion. |  |
-| `void Passed(string message = "")` | Records a successful test result and signals test completion. |  |
-| `void Warn(string message = "")` | Prints if a condition is true, otherwise prints a warning. |  |
+| `void Pass(string message = "")` | Records a successful check. |  |
+| `void Passed(string message = "")` | Records a successful check. |  |
+| `void Warn(string message = "")` | Records a warning and writes the message to Output. |  |
 
 Inherited members are listed on [Instance](Instance.md).

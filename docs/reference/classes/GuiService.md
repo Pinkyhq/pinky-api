@@ -14,7 +14,7 @@ Service · Not creatable
 | CoreGuiNavigationEnabled | bool | read and write | Whether a gamepad can navigate the built-in interface. |  |
 | GuiNavigationEnabled | bool | read and write | Used to enable and disable the default controller GUI navigation. |  |
 | IsModalDialog | bool | read only | Indicates whether a modal dialog is visible. | Deprecated |
-| IsWindows | bool | read only | Indicates whether the client runs on the desktop system named by this property. | Deprecated |
+| IsWindows | bool | read only | Always returns `true`. | Deprecated |
 | MenuIsOpen | bool | read only | Whether the game menu is open. |  |
 | SelectedObject | Object | read and write | The `GuiObject` that has navigation focus. |  |
 

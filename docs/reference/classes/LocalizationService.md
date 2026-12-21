@@ -1,6 +1,6 @@
 # LocalizationService
 
-`Handles` automated translation.
+Provides the locale ID and a list of built-in translations.
 
 Inherits: [Instance](Instance.md)
 
@@ -10,12 +10,12 @@ Service · Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| SystemLocaleId | string | read only | The locale ID that the local player has set for their operating system. |  |
+| SystemLocaleId | string | read only | Returns `en-US` regardless of the player's language settings. |  |
 
 ## Functions
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `Objects GetCorescriptLocalizations()` | Returns a list of `LocalizationTable` objects used for localizing core scripts. |  |
+| `Objects GetCorescriptLocalizations()` | Returns a new empty list. |  |
 
 Inherited members are listed on [Instance](Instance.md).

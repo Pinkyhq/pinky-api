@@ -14,7 +14,7 @@ Not creatable
 | ClassCategory | string | read and write | Describes the category of this class. |  |
 | Deprecated | bool | read and write | Whether the item carries a deprecation notice. |  |
 | EditingDisabled | bool | read and write | Toggles whether this property can be edited from the Properties window. |  |
-| IsBackend | bool | read and write | Vague value for showing if this depends on backend stuff. |  |
+| IsBackend | bool | read and write | A Boolean flag stored with the item's metadata. |  |
 | UIMaximum | double | read and write | The maximum value of this property. |  |
 | UIMinimum | double | read and write | The minimum value of this property. |  |
 | UINumTicks | double | read and write | The number of potential values the property's slider bar can be set to, `ReflectionMetadataItem.UIMinimum` and `ReflectionMetadataItem.UIMaximum`. |  |

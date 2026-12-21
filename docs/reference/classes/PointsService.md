@@ -10,8 +10,8 @@ Service · Not creatable
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `Tuple AwardPoints(int userId, int amount)` | Attempts to award the user with the specified `Player.UserId` the specified number of points. | Yields |
-| `int GetAwardablePoints()` | Returns the number of points the current game has available to award to players. | Deprecated |
+| `Tuple AwardPoints(int userId, int amount)` | Requests a nonzero change to a signed-in player's game and total points from the server. | Yields |
+| `int GetAwardablePoints()` | Always returns `2147483647`. | Deprecated |
 | `int GetGamePointBalance(int userId)` | Returns the total number of points a player has in the current game. | Yields |
 | `int GetPointBalance(int userId)` | Returns the total number of points the given player has across all games. | Yields; Deprecated |
 

@@ -19,12 +19,12 @@ Service · Not creatable
 | MouseDeltaSensitivity | float | read and write | Scales the delta (change) output of the user's `Mouse`. |  |
 | MouseEnabled | bool | read only | Describes whether the user's device has a mouse available. |  |
 | MouseIconEnabled | bool | read and write | Determines whether the mouse icon is visible. |  |
-| OnScreenKeyboardPosition | Vector2 | read only | Determines the position of the on-screen keyboard. |  |
-| OnScreenKeyboardSize | Vector2 | read only | Determines the size of the on-screen keyboard. |  |
-| OnScreenKeyboardVisible | bool | read only | Describes whether an on-screen keyboard is visible on the user's screen. |  |
+| OnScreenKeyboardPosition | Vector2 | read only | Defaults to the zero vector. It does not track the device keyboard. |  |
+| OnScreenKeyboardSize | Vector2 | read only | Defaults to the zero vector. It does not track the device keyboard. |  |
+| OnScreenKeyboardVisible | bool | read only | Returns `false` even when the device shows a keyboard. |  |
 | TouchEnabled | bool | read only | Describes whether the user's device has a touch screen available. |  |
 | UserHeadCFrame | CoordinateFrame | read only | Describes the orientation and position of a user's head, if they are actively using a virtual reality headset. | Deprecated |
-| VREnabled | bool | read only | Indicates whether the user is using a virtual reality headset. |  |
+| VREnabled | bool | read only | Returns `false`. |  |
 
 ## Functions
 
@@ -45,11 +45,11 @@ Service · Not creatable
 | `Vector2 GetMouseLocation()` | Returns the mouse position in pixels relative to the upper left corner of the screen. |  |
 | `Array GetNavigationGamepads()` | Returns an array of gamepads connected and enabled for `GuiObject` navigation in descending order of priority. |  |
 | `Array GetSupportedGamepadKeyCodes(UserInputType gamepadNum)` | Lists the key codes supported by a gamepad. |  |
-| `CoordinateFrame GetUserCFrame(UserCFrame type)` | Returns a `CFrame` describing the position and orientation of a specified virtual reality device. |  |
+| `CoordinateFrame GetUserCFrame(UserCFrame type)` | Returns the most recent frame for this body part, or `CFrame.new()` if none is available. |  |
 | `bool IsKeyDown(KeyCode keyCode)` | Returns whether the given `KeyCode` is held down. |  |
 | `bool IsMouseButtonPressed(UserInputType mouseButton)` | Returns whether the given mouse button is held down. |  |
 | `bool IsNavigationGamepad(UserInputType gamepadEnum)` | Returns whether the gamepad can navigate the interface. |  |
-| `void RecenterUserHeadCFrame()` | Recenters the `CFrame` of the VR headset to the current orientation of the headset worn by the user. |  |
+| `void RecenterUserHeadCFrame()` | Requests that the device recenter the view. The game client leaves the view unchanged. |  |
 | `void SetNavigationGamepad(UserInputType gamepadEnum, bool enabled)` | Sets whether or not the specified gamepad can move the `GuiObject` navigator. |  |
 
 ## Events

@@ -10,6 +10,6 @@ Service · Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| Port | int | read only | The network port used by the server. |  |
+| Port | int | read only | Defaults to `0`. This field does not report the room's listening port. |  |
 
 Inherited members are listed on [NetworkPeer](NetworkPeer.md), [Instance](Instance.md).

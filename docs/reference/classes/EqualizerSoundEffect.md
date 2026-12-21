@@ -8,8 +8,8 @@ Inherits: [SoundEffect](SoundEffect.md) › [Instance](Instance.md)
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| HighGain | float | read and write | The output volume of frequencies greater than 4000 Hz. |  |
-| LowGain | float | read and write | The output volume of frequencies lower than 400 Hz. |  |
-| MidGain | float | read and write | The output volume of frequencies between 400 and 4000 Hz. |  |
+| HighGain | float | read and write | Gain in decibels for the high-frequency shelf at 4,000 Hz. |  |
+| LowGain | float | read and write | Gain in decibels for the low-frequency shelf at 250 Hz. |  |
+| MidGain | float | read and write | Gain in decibels for the band centered at 1,000 Hz. |  |
 
 Inherited members are listed on [SoundEffect](SoundEffect.md), [Instance](Instance.md).

@@ -22,7 +22,7 @@ Inherits: [Instance](Instance.md)
 | Rotation | NumberRange | read and write | Determines the range of rotations in degrees for newly emitted particles. |  |
 | Size | NumberSequence | read and write | Determines the world size over individual particles' lifetimes. |  |
 | Speed | NumberRange | read and write | The range of initial particle speeds in studs per second. |  |
-| SpreadAngle | Vector2 | read and write | Determines the angles at which particles may be randomly emit, measured in degrees. |  |
+| SpreadAngle | Vector2 | read and write | The range of random emission angles in degrees. |  |
 | Texture | Content | read and write | Determines the image rendered on particles. |  |
 | Transparency | NumberSequence | read and write | Determines the transparency of particles over their individual lifetimes. |  |
 | VelocityInheritance | float | read and write | Determines how much of the parent's velocity is inherited by particles when emitted. |  |

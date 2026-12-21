@@ -1,6 +1,7 @@
 # GlobalDataStore
 
-An object that exposes methods to access a single data store.
+Provides access to one data store. Keys must be 1 to 49 bytes long. The callbacks for `OnUpdate` and
+`UpdateAsync` cannot yield (pause and resume later).
 
 Inherits: [Instance](Instance.md)
 
@@ -11,9 +12,9 @@ Not creatable
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `Variant GetAsync(string key)` | Returns the value stored under the specified key. | Yields |
-| `Variant IncrementAsync(string key, int delta)` | Increments the value of a key by the provided amount (both must be integers). | Yields |
-| `Connection OnUpdate(string key, Function callback)` | Sets a callback function to be executed any time the value associated with a key is changed. |  |
-| `void SetAsync(string key, Variant value)` | Sets the value of the data store for the given key. | Yields |
-| `Tuple UpdateAsync(string key, Function transformFunction)` | Updates a key's value with a value from the specified callback function. | Yields |
+| `Variant IncrementAsync(string key, int delta)` | Adds an integer to the stored integer and returns the result. The default increment is `1`. | Yields |
+| `Connection OnUpdate(string key, Function callback)` | Subscribes to value updates. An invalid key returns a disconnected connection. |  |
+| `void SetAsync(string key, Variant value)` | Writes the value. The encoded value must be smaller than 65,536 bytes. | Yields |
+| `Tuple UpdateAsync(string key, Function transformFunction)` | Passes the current value to the callback and saves its first result, up to 65,536 encoded bytes. Returning `nil` or no results cancels the write. | Yields |
 
 Inherited members are listed on [Instance](Instance.md).

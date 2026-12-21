@@ -10,8 +10,8 @@ Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| CurrentScreenOrientation | ScreenOrientation | read only | Describes the player's current screen orientation. |  |
-| ScreenOrientation | ScreenOrientation | read and write | Sets the preferred screen orientation mode for this player, if on a mobile device. |  |
+| CurrentScreenOrientation | ScreenOrientation | read only | Defaults to `LandscapeLeft`. The client does not update it when the device rotates. |  |
+| ScreenOrientation | ScreenOrientation | read and write | Stores the player's preferred orientation. Changing it does not rotate the display. |  |
 | SelectionImageObject | Object | read and write | Overrides the default selection adornment used for gamepads. |  |
 
 ## Functions

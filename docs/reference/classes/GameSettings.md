@@ -1,6 +1,7 @@
 # GameSettings
 
-Settings for the game's chat, input, audio, and video capture.
+Stores preferences for chat, input, audio and video capture. The recording control checks
+`VideoCaptureEnabled`. Chat history and bubble settings do not change the built-in chat interface.
 
 Inherits: [Instance](Instance.md)
 
@@ -22,8 +23,8 @@ Service
 | OverrideStarterScript | string | read and write | The override for the startup script. | Does nothing |
 | ReportAbuseChatHistory | int | read and write | The amount of chat history to include in an abuse report. |  |
 | SoftwareSound | bool | read and write | Whether to use software sound processing. |  |
-| SoundEnabled | bool | read and write | Whether sound playback is enabled. |  |
-| VideoCaptureEnabled | bool | read and write | Whether video recording is enabled. |  |
+| SoundEnabled | bool | read and write | The stored audio preference. Changing it does not mute the game. |  |
+| VideoCaptureEnabled | bool | read and write | Whether the recording control can start or stop a recording. |  |
 | VideoQuality | VideoQualitySettings | read and write | The quality setting for recorded video. |  |
 
 Inherited members are listed on [Instance](Instance.md).

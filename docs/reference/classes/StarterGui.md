@@ -11,7 +11,7 @@ Service
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
 | ResetPlayerGuiOnSpawn | bool | read and write | Whether to copy the starter interface into the player's interface again at each spawn. | Deprecated |
-| ScreenOrientation | ScreenOrientation | read and write | Sets the default screen orientation mode for users with mobile devices. |  |
+| ScreenOrientation | ScreenOrientation | read and write | Stores the preferred orientation. Changing it does not rotate the display. |  |
 | ShowDevelopmentGui | bool | read and write | Whether to display the starter interface while editing. |  |
 
 ## Functions

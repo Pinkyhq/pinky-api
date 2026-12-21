@@ -1,6 +1,7 @@
 # TaskScheduler
 
-Provides settings and statistics for the jobs that run the game.
+Stores job settings. The read-only fields have fixed values. `ThreadAffinity` is `1` and the others
+are `0`. They cannot measure the work the game is doing.
 
 Inherits: [Instance](Instance.md)
 

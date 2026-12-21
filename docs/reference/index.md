@@ -2,7 +2,13 @@
 
 Use this reference to look up classes, enum values, data types, global names, and library functions available to scripts.
 
-Each page lists the members a game's scripts can reach. A member's notes say when it does not work as declared:
+Class pages list members declared by that class. Follow the inheritance links for members defined by a parent
+class. The **Scripts** column gives access for game scripts. Properties marked **not scriptable** appear in
+the editor's Properties panel. Only editor plugins can read properties marked **plugin only**.
+The **Notes** column explains restrictions.
+
+`Tuple` means a sequence of separate return values. An enum lists the named values a setting or argument
+can take. Some features that use those values are unavailable.
 
 - **Not built yet**: the member is declared, but does not work yet.
 - **Not available**: calls fail and events never fire; Pinky has no counterpart for it.

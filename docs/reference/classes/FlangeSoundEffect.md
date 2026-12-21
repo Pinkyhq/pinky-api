@@ -9,7 +9,7 @@ Inherits: [SoundEffect](SoundEffect.md) › [Instance](Instance.md)
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
 | Depth | float | read and write | The intensity of the effect. |  |
-| Mix | float | read and write | Percentage of the unprocessed sound that will be applied to the filter. |  |
+| Mix | float | read and write | The fraction of processed sound in the output, from `0` (all dry) to `1` (all processed). |  |
 | Rate | float | read and write | The frequency that the effect oscillates at. |  |
 
 Inherited members are listed on [SoundEffect](SoundEffect.md), [Instance](Instance.md).

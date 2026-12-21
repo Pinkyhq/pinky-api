@@ -8,7 +8,7 @@ Inherits: [Instance](Instance.md)
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| CFrame | CoordinateFrame | read and write | This `CFrame` applies to the `Motor6D` corresponding with the `Pose` when the `Motor6D.Transform` is changed. |  |
+| CFrame | CoordinateFrame | read and write | The position and rotation for the corresponding joint at this keyframe. |  |
 | EasingDirection | PoseEasingDirection | read and write | Specifies which end of the transition the easing curve affects. |  |
 | EasingStyle | PoseEasingStyle | read and write | The curve used to interpolate between poses. |  |
 | MaskWeight | float | read and write | Stores a mask weight that is omitted when the animation is compiled. |  |

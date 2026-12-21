@@ -1,6 +1,6 @@
 # BallSocketConstraint
 
-Forces its two attachments into the same position and allows them to freely rotate about all three axes, with optional limits to restrict both tilt and twist.
+Holds two attachments at the same position. An optional limit restricts the angle between their axes. They can still twist freely.
 
 Inherits: [Constraint](Constraint.md) › [Instance](Instance.md)
 

@@ -1,6 +1,8 @@
 # PhysicsSettings
 
-Provides simulation settings and physics display options.
+Stores simulation and display settings. `AllowSleep` applies to the simulation and
+`ShowDecompositionGeometry` affects solid models. Setting a display flag alone does not guarantee
+that the corresponding overlay is available.
 
 Inherits: [Instance](Instance.md)
 
@@ -27,9 +29,9 @@ Service
 | IsReceiveAgeShown | bool | read and write | The display setting for the time since a part's last physics update. |  |
 | IsTreeShown | bool | read and write | Whether to display the tree of joint connections. |  |
 | ParallelPhysics | bool | read and write | The setting for parallel physics simulation. |  |
-| PhysicsEnvironmentalThrottle | EnviromentalPhysicsThrottle | read and write | Controls the rate of environmental physics updates. |  |
-| ShowDecompositionGeometry | bool | read and write | Whether to display the shapes used to test collisions. |  |
+| PhysicsEnvironmentalThrottle | EnviromentalPhysicsThrottle | read and write | The stored setting for throttling environmental physics updates. |  |
+| ShowDecompositionGeometry | bool | read and write | Whether to display the collision shapes of solid models. |  |
 | ThrottleAdjustTime | double | read and write | The interval between adjustments to physics throttling. |  |
-| UseCSGv2 | bool | read and write | Selects the solver used for solid modeling. |  |
+| UseCSGv2 | bool | read and write | The stored choice of solid modeling solver. |  |
 
 Inherited members are listed on [Instance](Instance.md).

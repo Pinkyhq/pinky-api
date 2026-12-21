@@ -1,8 +1,7 @@
 # Importing place and model files
 
 Pinky's editor opens Roblox™ place files (`.rbxl`, `.rbxlx`) and model files (`.rbxm`, `.rbxmx`), binary or XML.
-It reads them with pinky-port, Pinky's open-source porting tool, which runs inside the editor page. Your files
-never leave your computer.
+It reads them locally with pinky-port, Pinky's open-source porting tool, which runs inside the editor page.
 
 ## Open a place
 
@@ -11,11 +10,10 @@ Either:
 * choose **File > Open from File** (Ctrl+O) and pick the place file, or
 * drop the place file on the editor window.
 
-The editor holds one place at a time. If the open place has unsaved changes, it asks whether to save them first. If
-you drop several place files at once, only the first one opens.
+The editor holds one place at a time. If you drop several place files at once, it tries only the first one.
 
-The file then goes through the four import steps below. When you finish them, the place opens as a new, unsaved
-place named after the file.
+The file goes through the four import steps below. Before replacing a place with unsaved changes, the editor
+asks whether to save them. The imported place takes its name from the file.
 
 ## The import steps
 
@@ -36,11 +34,12 @@ The script checks are advice: they point at code to read, but they cannot prove 
 
 One row for each asset that still needs a file: its asset number, its kind, where the game uses it, and its status.
 
-* **Images** with a numeric asset number have **Choose File...**. Pick a PNG, JPEG, GIF or BMP file. The editor
+* **Images** with a positive asset number outside the game's reserved range (1,073,741,824 through
+  2,147,483,647) have **Choose File...**. Pick a PNG, JPEG, GIF or BMP file. The editor
   checks it right away, with the same rules as images added in the Game Explorer, and converts GIF and BMP files to
   PNG. If the file is refused, the reason appears in its row. **Remove File** takes it back out.
-* **Sounds, meshes and animations**, and addresses that are not plain numbers, can only be skipped here. Once the
-  place is open, add its sounds and meshes in the Game Explorer and point the properties at them (see
+* You can skip any other asset here. Once the place is open, add sounds and meshes in the Game Explorer,
+  export animations from the Animation Editor and point the properties at them (see
   [A game's content](content.md)).
 * **Skip** marks a row as left without a file, and **Undo Skip** puts it back. **Skip All Remaining** skips every
   row that has no file.
@@ -57,29 +56,29 @@ The final report, with your choices. **Open Place** opens it. The same report is
 
 ## What you get
 
-* Every object of a class Pinky knows, with the properties Pinky knows. An object of a class it does not know is
-  left out, along with everything inside it.
-* Every script's source, byte for byte. Scripts are never changed or translated.
+* The editor loads supported objects and properties. If it cannot create an object of a given class, it skips
+  that object and everything inside it.
+* Imported scripts keep their source bytes.
 * Each image you supplied becomes one of the game's own images, named `Images/<asset number>` in the Game Explorer.
   Every property in the place that named that asset number now names the game's image instead:
   `rbxgameasset://Images/<asset number>`.
 * Asset numbers written inside scripts are not changed. The report lists them; edit the script to use the game
   image's address, or the content it needs.
-* Content named by an `rbxasset://` address ships with the engine and needs no file.
+* An `rbxasset://` address looks for built-in content. Check that the named file exists.
 * Every other asset keeps its old address and number. Pinky numbers assets in its own numbering, so an old number
   does not reach the file it named there and can name a different Pinky asset. A web address of the form
-  `http://www.roblox.com/asset/?id=<number>` is read as `rbxassetid://<number>`. Sounds, meshes and animations cannot
-  be carried in a game yet (see [A game's content](content.md)).
+  `http://www.roblox.com/asset/?id=<number>` is read as `rbxassetid://<number>`.
 
 The place is kept in your browser's storage. **Save to Folder** writes it as a project folder you can keep in
 version control:
 
 ```
 my-game/
-  place.xml     the place: every object and property
-  scripts/      every script as a .lua file, in folders that follow the game's tree
-  assets.tsv    every asset the game uses and its status
-  assets/       the game's own images, each named by the number the game gave it (1073741824.png)
+  place.xml      the saved objects and properties
+  scripts/       script files in folders that follow the game's tree
+  assets.tsv     asset names, numbers and status
+  assets/        the game's numbered files, such as 1073741824.png
+  settings.json  optional walk speed and jump power limits
 ```
 
 ## Insert a model
@@ -112,7 +111,7 @@ A script's source holds one byte per character. The editor reads the file like t
 * Each character becomes its Latin-1 byte. A character that has none becomes `?`.
 * Windows line endings (CR LF) become plain line feeds.
 
-Plain ASCII text comes through exactly.
+ASCII characters keep their byte values apart from the line ending conversion.
 
 ---
 

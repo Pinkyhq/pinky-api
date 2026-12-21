@@ -30,11 +30,11 @@ Inherits: [Instance](Instance.md)
 | `float GetRoll()` | Returns in radians the current roll, or rotation around the camera's Z-axis, applied to the `Camera` using `Camera.SetRoll`. |  |
 | `float GetTiltSpeed()` | Returns the current tilt speed of the `Camera`. |  |
 | `void Interpolate(CoordinateFrame endPos, CoordinateFrame endFocus, float duration)` | Tweens the `Camera` in a linear fashion toward a `Camera.CFrame` and `Camera.Focus` over a given duration. |  |
-| `void PanUnits(int units)` | Pans the `Camera` around the `Camera.Focus` in 45 degree increments around the Y axis. |  |
+| `void PanUnits(int units)` | Pans the `Camera` around the `Camera.Focus` in 45-degree increments around the Y axis. |  |
 | `Ray ScreenPointToRay(float x, float y, float depth)` | Returns a unit `Ray` through a screen position in pixels, starting at the specified depth. |  |
 | `void SetCameraPanMode(CameraPanMode mode)` | Sets the `CameraPanMode` to be used by the `Camera` on mobile devices. |  |
 | `void SetRoll(float rollAngle)` | Sets the current rotation applied around the camera's Z-axis. |  |
-| `bool TiltUnits(int units)` | Tilts the `Camera` around its `Camera.Focus` in 10 degree increments around the camera's X axis. |  |
+| `bool TiltUnits(int units)` | Tilts the `Camera` around its `Camera.Focus` in 10-degree increments around the camera's X axis. |  |
 | `Ray ViewportPointToRay(float x, float y, float depth)` | Returns a unit `Ray` through a viewport position in pixels, starting at the specified depth. |  |
 | `Tuple WorldToScreenPoint(Vector3 worldPoint)` | Returns the screen location and depth of a `Vector3` `worldPoint` and whether this point is within the bounds of the screen. |  |
 | `Tuple WorldToViewportPoint(Vector3 worldPoint)` | Returns the screen location and depth of a `Vector3` `worldPoint` and whether this point is within the bounds of the screen. |  |
@@ -43,6 +43,6 @@ Inherits: [Instance](Instance.md)
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `event InterpolationFinished()` | Fires when the `Camera` has finished interpolating using`Camera.Interpolate`. |  |
+| `event InterpolationFinished()` | Fires when the `Camera` has finished interpolating using `Camera.Interpolate`. |  |
 
 Inherited members are listed on [Instance](Instance.md).

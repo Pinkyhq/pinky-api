@@ -13,5 +13,5 @@ The limits a game's scripts run under, in the room and on players' computers ali
   count as the time they take.
 * **Long strings**: in the room, one string a script builds is at most 8 MiB. `string.rep` fails past that with
   `resulting string too large`, and joining strings with `string length overflow`.
-* **Table keys from players**: a remote event or function whose table has many keys made to slow the room down is
-  refused, and so is such a text given to `JSONDecode`. Ordinary keys never are.
+* **Table keys** that compete for the same slots can cause a remote event, remote function or `JSONDecode`
+  call to fail. The limit depends on the work needed to insert the keys.

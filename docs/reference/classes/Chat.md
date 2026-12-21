@@ -10,7 +10,7 @@ Service · Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| LoadDefaultChat | bool | read and write | Toggles whether the default chat framework should be automatically loaded when the game runs. |  |
+| LoadDefaultChat | bool | read only | Whether the game loads the default chat system. |  |
 
 ## Functions
 

@@ -23,7 +23,7 @@ Inherits: [Instance](Instance.md)
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `event PlayerAdded(Instance player)` | Fires whenever a `Player` is assigned to the `Team`. |  |
+| `event PlayerAdded(Instance player)` | Fires whenever a `Player` is assigned to the `Team`. | Not built yet |
 | `event PlayerRemoved(Instance player)` | Fires whenever a `Player` is removed from a `Team`. | Not built yet |
 
 Inherited members are listed on [Instance](Instance.md).

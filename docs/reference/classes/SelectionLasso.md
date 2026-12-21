@@ -1,6 +1,6 @@
 # SelectionLasso
 
-Abstract class for `SelectionPartLasso` and `SelectionPartLasso`.
+Abstract class for `SelectionPartLasso` and `SelectionPointLasso`.
 
 Inherits: [GuiBase3d](GuiBase3d.md) › [GuiBase](GuiBase.md) › [Instance](Instance.md)
 

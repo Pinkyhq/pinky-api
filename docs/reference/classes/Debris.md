@@ -10,7 +10,7 @@ Service
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| MaxItems | int | read and write | The maximum number of items that can be assigned to the `Debris` service at one time. | Deprecated |
+| MaxItems | int | read only | The maximum number of items that can be assigned to the `Debris` service at one time. | Deprecated |
 
 ## Functions
 

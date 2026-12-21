@@ -1,6 +1,6 @@
 # HapticService
 
-Provides haptic feedback to controllers and devices.
+Stores vibration values for each input type and motor. The client does not drive a physical motor.
 
 Inherits: [Instance](Instance.md)
 
@@ -10,9 +10,9 @@ Service · Not creatable
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `Tuple GetMotor(UserInputType inputType, VibrationMotor vibrationMotor)` | Returns the current vibration value set to the specified `InputObject.UserInputType` and `VibrationMotor`. |  |
-| `bool IsMotorSupported(UserInputType inputType, VibrationMotor vibrationMotor)` | Returns `true` if the specified motor is available to be used with the specified `UserInputType`. |  |
-| `bool IsVibrationSupported(UserInputType inputType)` | Returns `true` if the specified `UserInputType` supports haptic feedback. |  |
-| `void SetMotor(UserInputType inputType, VibrationMotor vibrationMotor, Tuple vibrationValues)` | Sets the vibration intensity of the specified `InputObject.UserInputType` and `VibrationMotor`. |  |
+| `Tuple GetMotor(UserInputType inputType, VibrationMotor vibrationMotor)` | Returns the values stored for this input type and motor, or no values if none were stored. |  |
+| `bool IsMotorSupported(UserInputType inputType, VibrationMotor vibrationMotor)` | Returns `false`. |  |
+| `bool IsVibrationSupported(UserInputType inputType)` | Returns `false`. |  |
+| `void SetMotor(UserInputType inputType, VibrationMotor vibrationMotor, Tuple vibrationValues)` | Stores the supplied values for `GetMotor`. Passing no values or using `Enum.UserInputType.None` logs an error. |  |
 
 Inherited members are listed on [Instance](Instance.md).

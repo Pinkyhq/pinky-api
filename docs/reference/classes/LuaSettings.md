@@ -1,6 +1,7 @@
 # LuaSettings
 
-Settings for script scheduling and garbage collection.
+Stores settings for script scheduling and garbage collection. Changing these values has no effect on
+when scripts resume or how Lua reclaims memory.
 
 Inherits: [Instance](Instance.md)
 

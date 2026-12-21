@@ -1,6 +1,6 @@
 # BodyColors
 
-For a `Humanoid` character, the `BodyColors` will specify the colors for the different body parts.
+Sets the colors of a character's body parts. The character model must contain a `Humanoid` and no `Skin`.
 
 Inherits: [CharacterAppearance](CharacterAppearance.md) › [Instance](Instance.md)
 

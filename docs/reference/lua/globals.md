@@ -8,7 +8,7 @@ Every script reaches these names without a prefix.
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `Tuple assert(value [, message])` | Throws an error if the provided `value` resolves to `false` or `nil`. |  |
+| `Tuple assert(value [, message])` | Returns all arguments unless the first is `false` or `nil`. In those cases it raises the supplied message or a default error. |  |
 | `number collectgarbage("count")` | Reports memory use in kilobytes for the only supported option, `count`. |  |
 | `void delay(delayTime, callback)` | Schedules a callback to run after at least the specified number of seconds. | Also `Delay` (deprecated) |
 | `void dofile(filename)` | Raises an error because scripts cannot execute files by name. | Not available; Deprecated |
@@ -18,22 +18,22 @@ Every script reaches these names without a prefix.
 | `table getfenv([f])` | Returns the environment of the specified function or stack level. |  |
 | `value getmetatable(object)` | Returns the metatable of the given value. |  |
 | `Instance Instance.new(className [, parent])` | Creates an instance of the named class and optionally assigns a parent. |  |
-| `function ipairs(t)` | Iterates over consecutive integer keys starting at one and stops at the first missing value. |  |
+| `Tuple ipairs(t)` | Returns an iterator, the table and `0`. Iteration starts at index one and stops at the first missing value. |  |
 | `void load(func [, chunkname])` | Raises an error because loading code from a reader function is unavailable. | Not available; Deprecated |
 | `table LoadLibrary(name)` | Loads a built-in script library by name. | Deprecated |
-| `void loadstring(string [, chunkname])` | Represents compilation of a string into a function, which is unavailable to game scripts. | Not available |
+| `void loadstring(string [, chunkname])` | Raises `loadstring() is not available`. | Not available |
 | `userdata newproxy([addMetatable])` | Creates a blank `userdata`, with the option for it to have a metatable. |  |
 | `Tuple next(table [, index])` | Returns the next key and value in a table, or `nil` at the end. |  |
-| `function pairs(t)` | Returns an iterator over the key and value pairs in a table. |  |
-| `bool pcall(f, ...)` | Runs the provided function and catches any error it throws, returning the function's success and its results. | Also `ypcall` |
+| `Tuple pairs(t)` | Returns an iterator, the table and `nil` for use in a generic `for` loop. |  |
+| `Tuple pcall(f, ...)` | Returns `true` followed by the function's results, or `false` followed by the error. | Also `ypcall` |
 | `void print(...)` | Prints all provided values to the output. |  |
 | `void printidentity([prefix])` | Prints the execution identity of the calling thread with an optional prefix. | Deprecated |
-| `bool rawequal(a, b)` | Returns whether `v1` is equal to `v2`, bypassing their metamethods. |  |
+| `bool rawequal(a, b)` | Checks equality without invoking either value's metamethods. |  |
 | `value rawget(table, index)` | Reads a table entry without invoking a metamethod. |  |
 | `table rawset(table, index, value)` | Writes a table entry without invoking a metamethod. |  |
 | `value require(module)` | Runs a `ModuleScript` if needed and returns its cached result. |  |
 | `Tuple select(index, ...)` | Returns the arguments starting at the specified index, or the argument count for a hash sign. |  |
-| `function setfenv(f, table)` | Sets the given function's environment. |  |
+| `function setfenv(f, table)` | Sets the environment and returns the function. Level `0` changes the current thread's environment and returns no values. |  |
 | `table setmetatable(table, metatable)` | Sets the given table's metatable. |  |
 | `void spawn(callback)` | Schedules a function to run in a separate thread. | Also `Spawn` (deprecated) |
 | `Instance stats()` | Returns the service that provides engine statistics. | Deprecated; Also `Stats` (deprecated) |
@@ -48,7 +48,7 @@ Every script reaches these names without a prefix.
 | `string version()` | Returns the engine version as a string. | Deprecated; Also `Version` (deprecated) |
 | `Tuple wait([seconds])` | Suspends the thread for at least the requested delay and returns the elapsed time and the heartbeat clock in seconds. | Also `Wait` (deprecated) |
 | `void warn(...)` | Writes the supplied values to the output as a warning. |  |
-| `bool xpcall(f, err)` | Calls a function in protected mode and uses the supplied handler to process an error. |  |
+| `Tuple xpcall(f, err)` | Returns `true` followed by the function's results, or `false` followed by the error handler's result. |  |
 
 ## Values
 

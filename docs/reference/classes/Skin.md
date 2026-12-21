@@ -1,6 +1,6 @@
 # Skin
 
-Holds the color for a character's skin.
+Stores a skin color. A `Skin` in a character model prevents `BodyColors` from applying new colors.
 
 Inherits: [CharacterAppearance](CharacterAppearance.md) › [Instance](Instance.md)
 
@@ -8,6 +8,6 @@ Inherits: [CharacterAppearance](CharacterAppearance.md) › [Instance](Instance.
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| SkinColor | BrickColor | read and write | The color applied to the character's skin. |  |
+| SkinColor | BrickColor | read and write | The stored skin color. Changing it does not recolor the character's parts. |  |
 
 Inherited members are listed on [CharacterAppearance](CharacterAppearance.md), [Instance](Instance.md).

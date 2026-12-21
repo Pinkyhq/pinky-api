@@ -2,20 +2,20 @@
 
 Every image, sound, mesh and animation a game uses is named by an address in a property: `Decal.Texture`,
 `ImageLabel.Image`, `Sound.SoundId`, `SpecialMesh.MeshId`, `MeshPart.MeshId`, `Animation.AnimationId` and the
-like. Scripts set the same properties with the same addresses.
+like. Game scripts can read these addresses. To change a `MeshPart`'s `MeshId`, use the editor.
 
 ## Addresses
 
 | Address | What it names |
 |---|---|
-| `rbxasset://<path>` | a file that ships with the engine |
-| `rbxassetid://<number>` | one of Pinky's numbered assets, or one of the game's own files |
+| `rbxasset://<path>` or `content://<path>` | a path in the engine's built-in content |
+| `rbxassetid://<number>` or `asset://<number>` | one of Pinky's numbered assets or one of the game's own files |
 | `rbxgameasset://Images/<name>` | one of the game's own images |
 | `rbxgameasset://Sounds/<name>` | one of the game's own sounds |
 
 The numbered assets are content the engine ships, such as the default animations and interface images, numbered
-in Pinky's own numbering. Numbers from 1,073,741,824 up are the game's own files: the editor numbers each file it
-stores in a game, and an imported mesh's part refers to its files by these numbers.
+in Pinky's own numbering. The editor assigns each of the game's own files a number from 1,073,741,824 through
+2,147,483,647. A game can store up to 2,000 files. Removing a name leaves the numbered file in the game.
 
 ## The game's own images
 
@@ -27,7 +27,8 @@ A game carries its own images. Open **View > Game Explorer**, then right-click *
 Each image is named `Images/<name>`, and its address is `rbxgameasset://Images/<name>`.
 
 * PNG, JPEG, GIF (its first frame) and BMP files are taken; the format is read from the file itself.
-* A file over 32 MiB, or over 16,384 pixels on a side, is refused. An image over 1,024 pixels on a side is stored at
+* The editor refuses files over 32 MiB, images over 16,384 pixels on a side and images that take more than
+  256 MiB to decode at four bytes per pixel. An image over 1,024 pixels on a side is stored at
   the size the engine draws it. GIF and BMP files are stored as PNG. A stored image is at most 8 MiB.
 * Two images cannot share a name, even with different letter case. An address matches a name exactly, letter case
   included.
@@ -57,7 +58,8 @@ MeshParts already in the game, select them and click the folder button in the **
   It also asks whether to move the part to the position the file gives the mesh.
 * Several meshes in one file are joined into one. Animation data is not imported, and a part keeps one texture.
   The editor tells you when it finds any of these.
-* A texture stored inside the file comes along as the part's `TextureID`. A texture the file only names, kept in a
+* An embedded texture that passes the image checks becomes the part's `TextureID`. If it fails, the editor reports
+  the problem in Output and continues importing the mesh. A texture the file only names, kept in a
   separate file, does not; the editor names it in a message.
 * The part's collision shape is made from the mesh to match its `CollisionFidelity`.
 
@@ -68,15 +70,15 @@ working when the name changes. Meshes cannot be added while a play test runs.
 
 ## The game's own sounds
 
-A game carries its own sounds. Right-click **Assets** in the Game Explorer and choose **Add Sound**: it asks for an
-MP3 file and a name (proposed from the file's name), then **Create**. Each sound is named `Sounds/<name>`, and its
-address is `rbxgameasset://Sounds/<name>`.
+A game carries its own sounds. Right-click **Assets** in the Game Explorer and choose **Add Sound**.
+Choose an MP3 or Ogg Vorbis file, confirm or change the suggested name, then click **Create**. Each sound
+is named `Sounds/<name>`, and its address is `rbxgameasset://Sounds/<name>`.
 
-* MP3 files (MPEG audio Layer III, at a constant or variable bitrate) are taken. The browser must be able to play
-  the file.
+* MP3 files can use a constant or variable bitrate. Ogg files must contain a single Vorbis stream.
+  The browser must be able to decode the file.
 * A file over 8 MiB or longer than 7 minutes is refused, with the reason in the dialog, for example
   `Failed to create sound: The sound is longer than 7 minutes`.
-* Only the audio is stored: tags such as the title, the artist or a cover picture are left out.
+* The editor stores only the audio frames of an MP3. It keeps the entire Ogg file, including its comments.
 * Names follow the same rules as images' names.
 
 **Insert** adds a Sound with its address to the selected object, or to Workspace when there isn't exactly one.
@@ -93,8 +95,10 @@ Meshes and sounds travel with the game the same way images do.
 
 ## Animations
 
-A game cannot carry its own animations yet. It can use the engine's built-in animations (`rbxasset://`) and
-Pinky's numbered assets.
+Choose **Export** in the Animation Editor to save a sequence in the game. Each export creates a new file
+under `Animations/`. If the name is taken, the editor adds a number to the name. Copy the `asset://<number>`
+address from Output into `Animation.AnimationId`. The game can also use built-in animations and Pinky's
+numbered assets.
 
 ## When a file is missing
 

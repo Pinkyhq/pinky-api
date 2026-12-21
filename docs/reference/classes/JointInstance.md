@@ -10,8 +10,8 @@ Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| C0 | CoordinateFrame | read and write | Determines how the offset point is attached to `JointInstance.Part0`. |  |
-| C1 | CoordinateFrame | read and write | Subtracted from the `JointInstance.C0` property to create an offset point for `JointInstance.Part1`. |  |
+| C0 | CoordinateFrame | read and write | The joint's position and orientation relative to `Part0`. |  |
+| C1 | CoordinateFrame | read and write | The joint's position and orientation relative to `Part1`. |  |
 | Part0 | Object | read and write | The first `BasePart` that the joint connects. |  |
 | Part1 | Object | read and write | The second `BasePart` that the joint connects. |  |
 | part1 | Object | read and write | Another name for `Part1`. | Deprecated: use Part1 |

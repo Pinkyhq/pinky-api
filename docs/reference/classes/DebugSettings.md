@@ -1,6 +1,8 @@
 # DebugSettings
 
-Collection of various developer-facing diagnostics information.
+Stores diagnostic settings. The read-only fields have fixed values. `OsPlatformId` is `2`, other numbers
+are `0`, strings are empty and `OsIs64Bit` is `false`. These fields cannot measure game activity or
+identify the player's hardware.
 
 Inherits: [Instance](Instance.md)
 
@@ -17,7 +19,7 @@ Service
 | IsFmodProfilingEnabled | bool | read and write | Whether audio profiling is enabled. |  |
 | IsScriptStackTracingEnabled | bool | read and write | Whether or not a stacktrace is displayed in the output for an error. |  |
 | JobCount | int | read only | Returns the number of internal `DataModel` jobs actively being processed. |  |
-| LuaRamLimit | int | read and write | The memory limit for scripts. |  |
+| LuaRamLimit | int | read and write | Stores a number. Changing it does not change the [script memory limit](../../guide/limits.md). |  |
 | OsIs64Bit | bool | read only | Whether the operating system is 64-bit. |  |
 | OsPlatform | string | read only | The operating system family. |  |
 | OsPlatformId | int | read only | The numeric identifier of the operating system platform. |  |
@@ -28,7 +30,7 @@ Service
 | RobloxVersion | string | read only | The client version string. |  |
 | SIMD | string | read only | The processor's support for vector instructions. |  |
 | SystemProductName | string | read only | The hardware model reported by the system. |  |
-| TickCountPreciseOverride | TickCountSampleMethod | read and write | Sets the internal sampling method used to measure elapsed time with consistency across platforms. |  |
+| TickCountPreciseOverride | TickCountSampleMethod | read and write | The stored choice of clock sampling method. |  |
 | VideoMemory | int | read only | The amount of graphics memory. |  |
 
 Inherited members are listed on [Instance](Instance.md).

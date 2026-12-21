@@ -19,13 +19,13 @@ A library of math functions.
 | `number math.exp(x)` | Returns the exponential of `x` with base e. |  |
 | `number math.floor(x)` | Returns the largest integer smaller than or equal to `x`. |  |
 | `number math.fmod(x, y)` | Returns the remainder of the division of `x` by `y` that rounds the quotient toward zero. |  |
-| `number math.frexp(x)` | Splits a number into a mantissa and a base-two exponent. |  |
+| `Tuple math.frexp(x)` | Returns a mantissa and a base-two exponent. |  |
 | `number math.ldexp(x, e)` | Multiplies a number by two raised to the given integer power. |  |
 | `number math.log(x)` | Returns the natural logarithm of `x`. |  |
 | `number math.log10(x)` | Returns the base-10 logarithm of `x`. |  |
 | `number math.max(x, ...)` | Returns the maximum value among the numbers passed to the function. |  |
 | `number math.min(x, ...)` | Returns the minimum value among the numbers passed to the function. |  |
-| `number math.modf(x)` | Returns the integer and fractional parts of a number separately. |  |
+| `Tuple math.modf(x)` | Returns the integer part followed by the fractional part. |  |
 | `number math.noise(x [, y [, z]])` | Returns a Perlin noise value. |  |
 | `number math.pow(x, y)` | Raises the first number to the power of the second. |  |
 | `number math.rad(x)` | Returns the angle `x` (given in degrees) in radians. |  |

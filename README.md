@@ -1,8 +1,16 @@
 # Pinky API
 
-Documentation for making games with Pinky: how a game's scripts, content and services work, and a reference of
-every class, property, method, event, data type and Lua library a game's scripts can use. Pinky games are scripted
-in Lua 5.1 and published on Playbay.
+Documentation for making games with Pinky: how a game's scripts, content and services work in the editor and on
+Playbay, and a reference of every class, property, method, event, data type and Lua library a game's scripts can use.
+Pinky games are scripted in Lua 5.1 and published on Playbay.
+All pages are Markdown files. You can read them directly without building anything.
+
+## Quick start
+
+1. Read [Scripts and where they run](docs/guide/scripts.md) to choose a script type and where to put it.
+2. Look up [Part](docs/reference/classes/Part.md). Its own table lists `Shape`. Follow the link to
+   [BasePart](docs/reference/classes/BasePart.md) for inherited properties such as `Size`.
+3. Check the **Scripts** column for read and write access and **Notes** for restrictions.
 
 ## Guide
 
@@ -19,10 +27,8 @@ in Lua 5.1 and published on Playbay.
 
 ## Reference
 
-The [scripting reference](docs/reference/index.md) lists everything a game's scripts can reach: every class, enum
-and data type, the Lua libraries and the globals, with each member's signature and a short description. A member's
-notes say when it does not work as declared yet, for example a service Playbay does not offer. The pages are
-generated from the engine, so they list what scripts reach in the current build. The descriptions are adapted from
+The [scripting reference](docs/reference/index.md) lists classes, enums, data types, Lua libraries and globals.
+Class pages also include properties visible only in the editor. The descriptions are adapted from
 the Roblox Creator Documentation under CC BY 4.0 ([NOTICE](NOTICE)).
 
 ---

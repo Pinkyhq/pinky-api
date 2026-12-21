@@ -28,7 +28,7 @@ Service · Not creatable
 | `Array GetUserCategories(int userId)` | Another name for `GetUserSets`. | [Not on Playbay yet](../../guide/services.md); Yields; Deprecated: use GetUserSets |
 | `Array GetUserSets(int userId)` | Requests a list of sets owned by the user. | [Not on Playbay yet](../../guide/services.md); Yields |
 | `void Insert(Instance instance)` | Inserts `Instance` into `Workspace`. | Deprecated |
-| `Instance LoadAsset(int assetId)` | Requests a `Model` containing the asset. | [Not on Playbay yet](../../guide/services.md); Yields |
+| `Instance LoadAsset(int assetId)` | Requests a `Model` by number. The room can load only models it ships with. | [Not on Playbay yet](../../guide/services.md); Yields |
 | `Instance LoadAssetVersion(int assetVersionId)` | Requests a model containing the specified asset version. | [Not on Playbay yet](../../guide/services.md); Yields |
 | `Instance loadAsset(int assetId)` | Another name for `LoadAsset`. | [Not on Playbay yet](../../guide/services.md); Yields; Deprecated: use LoadAsset |
 

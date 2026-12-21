@@ -9,7 +9,7 @@ Inherits: [Instance](Instance.md)
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
 | Color | Color3 | read and write | Determines the color of the sparkle particles. |  |
-| Enabled | bool | read and write | Determines whether sparkles are emit. |  |
+| Enabled | bool | read and write | Whether the effect emits sparkles. |  |
 | SparkleColor | Color3 | read and write | Determines the color of the sparkle particles. |  |
 
 Inherited members are listed on [Instance](Instance.md).

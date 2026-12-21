@@ -43,10 +43,10 @@ Not creatable
 | OrientationLocal | Vector3 | not scriptable | The part's orientation relative to its parent part, or to the world if it has no parent part. |  |
 | Position | Vector3 | read and write | Describes the position of the part in the world. |  |
 | PositionLocal | Vector3 | not scriptable | The part's position relative to its parent part, or to the world if it has no parent part. |  |
-| ReceiveAge | float | read only | Time since last recorded physics update. |  |
+| ReceiveAge | float | read only | Defaults to `0`. It does not track the time since a physics update. |  |
 | Reflectance | float | read and write | Determines how much a part reflects the skybox. |  |
-| ResizeIncrement | int | read only | Describes the smallest change in size allowable by the `BasePart.Resize` method. |  |
-| ResizeableFaces | Faces | read only | Describes the faces on which a part may be resized. |  |
+| ResizeIncrement | int | read only | The nominal resize step in studs. It is `2` for a `TrussPart` and `1` by default. |  |
+| ResizeableFaces | Faces | read only | Defaults to all six faces. |  |
 | RightParamA | float | read and write | The first surface parameter for the right face of the part. |  |
 | RightParamB | float | read and write | The second surface parameter for the right face of the part. |  |
 | RightSurface | SurfaceType | read and write | The surface type for the right face of the part. |  |
@@ -79,7 +79,7 @@ Not creatable
 | `Objects GetTouchingParts()` | Returns the parts touching this part. |  |
 | `bool IsGrounded()` | Checks whether the part belongs to an assembly held in place. |  |
 | `void MakeJoints()` | Creates joints where matching surfaces of neighboring parts meet. |  |
-| `bool Resize(NormalId normalId, int deltaAmount)` | Resizes the part from the specified face by the given number of increments. |  |
+| `bool Resize(NormalId normalId, int deltaAmount)` | Adds `deltaAmount` studs from the selected face, subject to size limits. A blocked resize restores the previous size and returns `false`. |  |
 | `void SetNetworkOwner(Instance playerInstance)` | Sets the given player as network owner for this and all connected parts. |  |
 | `void SetNetworkOwnershipAuto()` | Lets the game engine dynamically decide who will handle the part's physics (one of the clients or the server). |  |
 | `void breakJoints()` | Another name for `BreakJoints`. | Deprecated: use BreakJoints |

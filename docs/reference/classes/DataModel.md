@@ -14,11 +14,11 @@ Not creatable
 | CreatorType | CreatorType | read only | Describes the `CreatorType` of the place, whether the place is owned by a user or a group. |  |
 | GearGenreSetting | GearGenreSetting | read only | The setting for restricting gear by genre. |  |
 | Genre | Genre | read only | The place's genre. |  |
-| JobId | string | read only | A unique identifier for the running game server instance. |  |
+| JobId | string | read only | The room leaves this string empty. |  |
 | PlaceId | int | read only | Describes the ID of the place running on the server. |  |
 | PlaceVersion | int | read only | Describes the version of the place the server is running on. |  |
-| VIPServerId | string | read only | A string that could identify the current server as a private server. |  |
-| VIPServerOwnerId | int | read only | The `Player.UserId` of the account who owns the private server. |  |
+| VIPServerId | string | read only | The private server identifier. Defaults to an empty string. |  |
+| VIPServerOwnerId | int | read only | The private server owner's player number. Defaults to `0`. |  |
 | Workspace | Object | read only | A reference to the `Workspace` service. |  |
 | lighting | Object | read only | Refers to the game's `Lighting` service. | Deprecated |
 | workspace | Object | read only | Another name for `Workspace`. | Deprecated: use Workspace |

@@ -6,6 +6,8 @@ replicates and what scripts send each other. Scripts are written in Lua 5.1.
 
 ## Which scripts run
 
+The following rules apply to scripts with `Disabled` set to `false`.
+
 A **Script** runs in the room when it sits in:
 
 * Workspace (anywhere inside it),
@@ -14,9 +16,9 @@ A **Script** runs in the room when it sits in:
 
 A **LocalScript** runs on a player's computer when it sits in:
 
-* that player's character,
+* that player's character in Workspace,
 * that player's PlayerGui, Backpack or PlayerScripts,
-* ReplicatedFirst.
+* ReplicatedFirst once it is ready on that player's computer.
 
 Anywhere else, such as ReplicatedStorage, ServerStorage or Lighting, neither kind runs. Scripts in StarterGui,
 StarterPack, StarterPlayerScripts and StarterCharacterScripts do not run there either: each player gets copies in
@@ -36,9 +38,9 @@ and anything players must not see in ServerScriptService and ServerStorage.
 Filtering is always on: `Workspace.FilteringEnabled` reads `true`, and a script that sets it fails with
 `Unable to assign property FilteringEnabled. Script write access is restricted`.
 
-A change a LocalScript makes to the game stays on that player's computer: parts it creates, properties it sets,
-objects it removes. Other players and the room never see it. The engine still tells the room what a player does with
-their own character, such as its movement (below), the animations it plays and the tool it holds.
+Creating a part, changing its color or removing it in a LocalScript changes only that player's copy of the game.
+The engine still tells the room how the player's character moves, which animations it plays and which tool
+it holds.
 
 To change the game for everyone, a LocalScript asks the room, and a Script in the room makes the change. Put a
 RemoteEvent or RemoteFunction where both sides can reach it, usually ReplicatedStorage:
@@ -60,9 +62,9 @@ published with.
 
 ## Data stores
 
-DataStoreService works only in the room; on a player's computer every call fails with
-`DataStore can't be accessed from client`. A game's data is kept in Playbay's saves for that game. In the editor's
-play tests data stores are not available (see [Services](services.md)).
+Open data stores in the room. On a player's computer, requests to open a store fail with
+`DataStore can't be accessed from client`. Both sides can call `GetRequestBudgetForRequestType` to read the
+request budget. The editor's play tests have no access to saved data (see [Services](services.md)).
 
 If a room stops unexpectedly, it starts again from its last checkpoint, at most a few seconds old, and its scripts run
 those seconds again. An `UpdateAsync`, `IncrementAsync` or `SetAsync` made in them can then happen twice. For an
@@ -71,17 +73,23 @@ nothing in `UpdateAsync` when the id is already there.
 
 ## Player data
 
-Each player also has data of their own in each game, read and written with `Player:SaveNumber`, `SaveString`,
-`SaveBoolean`, `SaveInstance` and the matching `Load` methods. Playbay keeps it under the player's number.
+In the room, use `Player:SaveNumber`, `SaveString`, `SaveBoolean`, `SaveInstance` and the matching `Load` methods
+to work with a player's data for this game. LocalScripts cannot use these methods.
 
 * A player's data starts loading when they join. `Player.DataReady` turns true once it has loaded, and
   `WaitForDataReady` waits for that; until then every Save and Load method fails with
   `Data for player not yet loaded, wait for DataReady`. A player whose data cannot be
   read starts with none, and nothing they save in that visit replaces what is stored.
-* The data is saved when the player leaves, after `Players.PlayerRemoving` has run, so saves made there are kept.
+* The room writes the player's nonempty data after `Players.PlayerRemoving` runs. Changes made in that event
+  count toward the save.
+* Saving `0`, `false` or an empty string removes the key from memory. If this clears the last entry, the room
+  skips the write and previously saved data can return on the next visit.
+* `Player.DataComplexity` measures the cost of the values in memory. The default limit is 45,000 units.
+  **A failed replacement can lose the old value.** The room removes the old entry before checking the new
+  cost. If the new value exceeds the limit, the key stays absent and a later save can persist that change.
 * A guest starts with no data, and nothing is kept for them.
-* Data that takes more than 64 KiB as stored is not saved. An instance is stored as a model, so keep saved
-  instances small.
+* The room skips the entire save if the player's data exceeds 65,535 bytes after encoding. Keys and type
+  names count toward this limit. An instance is stored as a model, so keep saved instances small.
 * In the editor's play tests `DataReady` stays false, so the methods fail. In a separate test each player starts with
   no data, and nothing is kept.
 

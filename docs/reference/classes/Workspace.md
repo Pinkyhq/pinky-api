@@ -10,14 +10,14 @@ Service · Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| AllowThirdPartySales | bool | read and write | Determines whether assets created by other users can be sold in the game. |  |
+| AllowThirdPartySales | bool | read and write | The purchase prompt's setting for sales by other creators. Purchases are unavailable. |  |
 | CurrentCamera | Object | read and write | The `Camera` object being used by the local player. |  |
 | DistributedGameTime | double | read and write | The amount of time, in seconds, that the game has been running. |  |
-| FallenPartsDestroyHeight | float | read and write | The height below which falling parts are removed from the world. |  |
-| FilteringEnabled | bool | read and write | Indicates that the server filters changes from clients. Filtering stays enabled. |  |
+| FallenPartsDestroyHeight | float | read only | The height below which falling parts are removed from the world. |  |
+| FilteringEnabled | bool | read only | Indicates that the server filters changes from clients. Filtering stays enabled. |  |
 | Gravity | float | read and write | Determines the acceleration due to gravity applied to falling `BasePart`. |  |
 | PGSPhysicsSolverEnabled | bool | not scriptable | Whether the projected Gauss-Seidel physics solver is enabled. |  |
-| StreamingEnabled | bool | read and write | Whether content streaming is enabled for the place. |  |
+| StreamingEnabled | bool | read and write | Stores the streaming preference. Turning it on does not enable streaming of the place. |  |
 | Terrain | Object | read only | A reference to the `Terrain` object parented to the `Workspace`. |  |
 
 ## Functions

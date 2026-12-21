@@ -32,16 +32,20 @@ A data type that represents both a 3D position and orientation.
 
 ## Functions
 
+The six methods ending in `Space` return one result per argument. With no arguments, `toWorldSpace`
+returns the frame itself and `toObjectSpace` returns its inverse. The point and vector methods use
+the zero vector when called without arguments.
+
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `CFrame CFrame:inverse()` | Returns the inverse of the `CFrame`. |  |
 | `CFrame CFrame:lerp(CFrame goal, float alpha)` | Returns a `CFrame` interpolated between itself and `goal` by the fraction `alpha`. | Also `Lerp` |
-| `CFrame CFrame:toWorldSpace(CFrame cf)` | Receives one or more `CFrame` objects and returns them transformed from object to world space. |  |
-| `CFrame CFrame:toObjectSpace(CFrame cf)` | Receives one or more `CFrame` objects and returns them transformed from world to object space. |  |
-| `Vector3 CFrame:pointToWorldSpace(Vector3 v3)` | Receives one or more `Vector3` objects and returns them transformed from object to world space. |  |
-| `Vector3 CFrame:pointToObjectSpace(Vector3 v3)` | Receives one or more `Vector3` objects and returns them transformed from world to object space. |  |
-| `Vector3 CFrame:vectorToWorldSpace(Vector3 v3)` | Receives one or more `Vector3` objects and returns them rotated from object to world space. |  |
-| `Vector3 CFrame:vectorToObjectSpace(Vector3 v3)` | Receives one or more `Vector3` objects and returns them rotated from world to object space. |  |
+| `CFrame CFrame:toWorldSpace(CFrame cf)` | Transforms each `CFrame` from object to world space. |  |
+| `CFrame CFrame:toObjectSpace(CFrame cf)` | Transforms each `CFrame` from world to object space. |  |
+| `Vector3 CFrame:pointToWorldSpace(Vector3 v3)` | Transforms each point from object to world space. |  |
+| `Vector3 CFrame:pointToObjectSpace(Vector3 v3)` | Transforms each point from world to object space. |  |
+| `Vector3 CFrame:vectorToWorldSpace(Vector3 v3)` | Rotates each vector from object to world space. |  |
+| `Vector3 CFrame:vectorToObjectSpace(Vector3 v3)` | Rotates each vector from world to object space. |  |
 | `Tuple CFrame:components()` | Returns the position followed by the nine entries of the rotation matrix. |  |
 | `Tuple CFrame:toEulerAnglesXYZ()` | Returns rotation angles in radians for the X, Y, Z rotation order. |  |
 | `Tuple CFrame:toEulerAnglesYXZ()` | Returns rotation angles in radians for the Y, X, Z rotation order. |  |

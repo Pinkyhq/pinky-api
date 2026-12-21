@@ -20,8 +20,8 @@ Not creatable
 | ServoMaxForce | float | read and write | The maximum force the servo can apply. |  |
 | Size | float | read and write | The constraint's visualized size. |  |
 | Speed | float | read and write | The speed at which the servo approaches its target position. |  |
-| TargetPosition | float | read and write | The constraint's attempted target position when `SlidingBallConstraint.ActuatorType` is set to `ActuatorType`. |  |
+| TargetPosition | float | read and write | The target position when `ActuatorType` is `Servo`. |  |
 | UpperLimit | float | read and write | The upper positional limit along the X axis of `Constraint.Attachment0` if `SlidingBallConstraint.LimitsEnabled` is true. |  |
-| Velocity | float | read and write | The constraint's attempted velocity when `SlidingBallConstraint.ActuatorType` is set to `ActuatorType`. |  |
+| Velocity | float | read and write | The target velocity when `ActuatorType` is `Motor`. |  |
 
 Inherited members are listed on [Constraint](Constraint.md), [Instance](Instance.md).

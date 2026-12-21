@@ -13,6 +13,6 @@ Service · Not creatable
 | `Instance GetDataStore(string name, string scope = "global")` | Returns the data store for a name and scope. |  |
 | `Instance GetGlobalDataStore()` | Returns the default data store. |  |
 | `Instance GetOrderedDataStore(string name, string scope = "global")` | Get an `OrderedDataStore` given a name and optional scope. |  |
-| `int GetRequestBudgetForRequestType(DataStoreRequestType requestType)` | Returns the number of requests that can be made by the given request type. |  |
+| `int GetRequestBudgetForRequestType(DataStoreRequestType requestType)` | Returns the remaining budget for this request type. Reading the budget does not require access to a store. |  |
 
 Inherited members are listed on [Instance](Instance.md).

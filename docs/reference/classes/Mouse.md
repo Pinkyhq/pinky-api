@@ -17,8 +17,8 @@ Not creatable
 | TargetFilter | Object | read and write | Determines an object (and its descendants) to be ignored when determining `Mouse.Hit` and `Mouse.Target`. |  |
 | TargetSurface | NormalId | read only | Indicates the `NormalId` of the `BasePart` surface at which the mouse is pointing. |  |
 | UnitRay | Ray | read only | A `Ray` directed toward the mouse's world position, originating from the `Workspace.CurrentCamera` world position. |  |
-| ViewSizeX | int | read only | Describes the width of the game window in pixels. |  |
-| ViewSizeY | int | read only | Describes the height of the game window in pixels. |  |
+| ViewSizeX | int | read only | Viewport width in pixels minus the left inset. |  |
+| ViewSizeY | int | read only | Viewport height in pixels minus the top inset. |  |
 | X | int | read only | Describes the X (horizontal) component of the mouse's position on the screen. |  |
 | Y | int | read only | Describes the Y (vertical) component of the mouse's screen position. |  |
 | hit | CoordinateFrame | read only | Another name for `Hit`. | Deprecated: use Hit |

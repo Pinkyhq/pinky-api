@@ -10,7 +10,7 @@ Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| CurrentEditor | Object | not scriptable | Identifies the user editing the script. |  |
+| CurrentEditor | Object | not scriptable | An editor-only field that defaults to `nil`. |  |
 
 ## Events
 

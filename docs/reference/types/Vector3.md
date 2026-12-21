@@ -27,7 +27,7 @@ Represents a 3D value with a direction and magnitude.
 | `Vector3 Vector3:Lerp(Vector3 goal, number alpha)` | Returns a `Vector3` linearly interpolated between this `Vector3` and the given goal by the given alpha. | Also `lerp` |
 | `number Vector3:Dot(Vector3 other)` | Returns a scalar dot product of the two vectors. |  |
 | `Vector3 Vector3:Cross(Vector3 other)` | Returns the cross product of the two vectors. |  |
-| `bool Vector3:isClose(Vector3 other [, number epsilon])` | Checks whether corresponding components are equal within a relative tolerance. |  |
+| `bool Vector3:isClose(Vector3 other [, number epsilon])` | Checks each component against the other vector. For a component `a` of this vector, the allowed difference is `(abs(a) + 1) * abs(epsilon)`. The default `epsilon` is `0.00001`. |  |
 
 ## Operators
 

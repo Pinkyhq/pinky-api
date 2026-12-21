@@ -12,14 +12,14 @@ Inherits: [Instance](Instance.md)
 | AutoRotate | bool | read and write | Whether the character turns to face its direction of travel. |  |
 | CameraOffset | Vector3 | read and write | Offsets the camera's subject position when it follows this character. |  |
 | DisplayDistanceType | HumanoidDisplayDistanceType | read and write | Controls the distance behavior of the humanoid's name and health display. |  |
-| Health | float | read and write | The character's health, bounded by zero and `MaxHealth`. |  |
+| Health | float | read and write | Assigning this property clamps the value to the range from zero to `MaxHealth`. `TakeDamage` subtracts its amount without clamping. |  |
 | HealthDisplayDistance | float | read and write | Used in conjunction with the `Humanoid.DisplayDistanceType` property to control the distance from which a humanoid's health bar can be seen. |  |
-| HealthDisplayType | HumanoidHealthDisplayType | read and write | The health bar display setting. Assignments leave this setting unchanged. |  |
+| HealthDisplayType | HumanoidHealthDisplayType | read and write | Controls when the health bar appears. |  |
 | HipHeight | float | read and write | Determines the distance off the ground the `Humanoid.RootPart` should be. |  |
 | Jump | bool | read and write | If `true`, the `Humanoid` jumps with an upwards force. |  |
 | JumpPower | float | read and write | Determines how much upwards force is applied to the `Humanoid` when jumping. |  |
 | LeftLeg | Object | read and write | The character's left leg part. Assignments leave this reference unchanged. | Deprecated |
-| MaxHealth | float | read and write | The maximum value of a humanoid's `Humanoid.Health`. |  |
+| MaxHealth | float | read and write | Upper limit for direct assignments to `Health`. Lowering it leaves the current health unchanged. |  |
 | MaxSlopeAngle | float | read and write | The maximum slope angle that a humanoid can walk on without slipping. |  |
 | MoveDirection | Vector3 | read only | Describes the direction that the `Humanoid` is walking in. |  |
 | NameDisplayDistance | float | read and write | Used in conjunction with the `Humanoid.DisplayDistanceType` property to control the distance from which a humanoid's name can be seen. |  |
@@ -79,7 +79,7 @@ Inherits: [Instance](Instance.md)
 | `event FallingDown(bool active)` | Fires when the `Humanoid` enters or leaves the `FallingDown` `HumanoidStateType`. |  |
 | `event FreeFalling(bool active)` | Fires when the `Humanoid` enters or leaves the `Freefall` `HumanoidStateType`. |  |
 | `event GettingUp(bool active)` | Fires when the `Humanoid` enters or leaves the `GettingUp` `HumanoidStateType`. |  |
-| `event HealthChanged(float health)` | Fires when the `Humanoid.Health` changes (or when the `Humanoid.MaxHealth` is set). |  |
+| `event HealthChanged(float health)` | Fires when `Health` or `MaxHealth` changes and supplies the current health. |  |
 | `event Jumping(bool active)` | Fires when the `Humanoid` enters and leaves the `Jumping` `HumanoidStateType`. |  |
 | `event MoveToFinished(bool reached)` | Fires when the `Humanoid` finishes walking to a goal declared by `Humanoid.MoveTo`. |  |
 | `event PlatformStanding(bool active)` | Fires when the `Humanoid` enters or leaves the `PlatformStanding` `HumanoidStateType`. |  |

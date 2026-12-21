@@ -13,23 +13,14 @@ Identifies the key or controller button involved in an input event.
 | Escape | 27 | The `Escape` key. |
 | Space | 32 | The `Space` key. |
 | QuotedDouble | 34 | The `"` key. |
-| QuotedDouble | 34 | The `"` key. |
-| Hash | 35 | The number sign key. |
 | Hash | 35 | The number sign key. |
 | Dollar | 36 | The `$` key. |
-| Dollar | 36 | The `$` key. |
 | Percent | 37 | The `%` key. |
-| Percent | 37 | The `%` key. |
-| Ampersand | 38 | The `&` key. |
 | Ampersand | 38 | The `&` key. |
 | Quote | 39 | The `'` key. |
 | LeftParenthesis | 40 | The opening parenthesis key. |
-| LeftParenthesis | 40 | The opening parenthesis key. |
-| RightParenthesis | 41 | The closing parenthesis key. |
 | RightParenthesis | 41 | The closing parenthesis key. |
 | Asterisk | 42 | The asterisk key. |
-| Asterisk | 42 | The asterisk key. |
-| Plus | 43 | The `+` key. |
 | Plus | 43 | The `+` key. |
 | Comma | 44 | The `,` key. |
 | Minus | 45 | The `-` key. |
@@ -46,23 +37,16 @@ Identifies the key or controller button involved in an input event.
 | Eight | 56 | The `8` key. |
 | Nine | 57 | The `9` key. |
 | Colon | 58 | The `:` key. |
-| Colon | 58 | The `:` key. |
 | Semicolon | 59 | The semicolon key. |
-| LessThan | 60 | The less-than key. |
 | LessThan | 60 | The less-than key. |
 | Equals | 61 | The `=` key. |
 | GreaterThan | 62 | The greater-than key. |
-| GreaterThan | 62 | The greater-than key. |
 | Question | 63 | The `?` key. |
-| Question | 63 | The `?` key. |
-| At | 64 | The `@` key. |
 | At | 64 | The `@` key. |
 | LeftBracket | 91 | The left bracket key. |
 | BackSlash | 92 | The backslash key. |
 | RightBracket | 93 | The right bracket key. |
 | Caret | 94 | The `^` key. |
-| Caret | 94 | The `^` key. |
-| Underscore | 95 | The `_` key. |
 | Underscore | 95 | The `_` key. |
 | Backquote | 96 | The backquote key. |
 | A | 97 | The `A` key. |
@@ -92,12 +76,8 @@ Identifies the key or controller button involved in an input event.
 | Y | 121 | The `Y` key. |
 | Z | 122 | The `Z` key. |
 | LeftCurly | 123 | The `{` key. |
-| LeftCurly | 123 | The `{` key. |
-| Pipe | 124 | The vertical bar key. |
 | Pipe | 124 | The vertical bar key. |
 | RightCurly | 125 | The `}` key. |
-| RightCurly | 125 | The `}` key. |
-| Tilde | 126 | The `~` key. |
 | Tilde | 126 | The `~` key. |
 | Delete | 127 | The `Del` key. |
 | World0 | 160 | Keyboard code 160 in the `World0` to `World95` range. |

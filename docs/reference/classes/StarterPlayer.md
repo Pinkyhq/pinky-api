@@ -10,7 +10,7 @@ Service · Not creatable
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| AllowCustomAnimations | bool | read and write | The setting for custom avatar animations. Assignments leave it unchanged. |  |
+| AllowCustomAnimations | bool | read only | Whether custom avatar animations are allowed. |  |
 | AutoJumpEnabled | bool | read and write | Sets whether the character will automatically jump when hitting an obstacle on a mobile device. |  |
 | CameraMaxZoomDistance | float | read and write | The maximum distance the player's default camera is allowed to zoom out in studs. |  |
 | CameraMinZoomDistance | float | read and write | The minimum distance in studs the player's default camera is allowed to zoom in. |  |

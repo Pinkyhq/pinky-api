@@ -8,10 +8,10 @@ Inherits: [Instance](Instance.md)
 
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
-| AttachmentForward | Vector3 | read and write | Sets the offset position of the object on the `Player`. |  |
-| AttachmentPoint | CoordinateFrame | read and write | The exact `CFrame` of the `Accoutrement`. |  |
-| AttachmentPos | Vector3 | read and write | Sets the position of the object on the `Player`. |  |
-| AttachmentRight | Vector3 | read and write | Sets the offset position of the object on the `Player`. |  |
-| AttachmentUp | Vector3 | read and write | Sets the offset position of the object on the `Player`. |  |
+| AttachmentForward | Vector3 | read and write | The negative Z direction of `AttachmentPoint`. |  |
+| AttachmentPoint | CoordinateFrame | read and write | The attachment's position and orientation relative to the handle. |  |
+| AttachmentPos | Vector3 | read and write | The position component of `AttachmentPoint`. |  |
+| AttachmentRight | Vector3 | read and write | The positive X direction of `AttachmentPoint`. |  |
+| AttachmentUp | Vector3 | read and write | The positive Y direction of `AttachmentPoint`. |  |
 
 Inherited members are listed on [Instance](Instance.md).
