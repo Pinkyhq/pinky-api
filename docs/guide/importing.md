@@ -34,10 +34,11 @@ The script checks are advice: they point at code to read, but they cannot prove 
 
 One row for each asset that still needs a file: its asset number, its kind, where the game uses it, and its status.
 
-* **Images** with a positive asset number outside the game's reserved range (1,073,741,824 through
-  2,147,483,647) have **Choose File...**. Pick a PNG, JPEG, GIF or BMP file. The editor
-  checks it right away, with the same rules as images added in the Game Explorer, and converts GIF and BMP files to
-  PNG. If the file is refused, the reason appears in its row. **Remove File** takes it back out.
+* **Images** have **Choose File...**. Pick a PNG, JPEG, GIF or BMP file. The editor checks it right away, with the same
+  rules as images added in the Game Explorer, and converts GIF and BMP files to PNG. If the file is refused, the reason
+  appears in its row. **Remove File** takes it back out. Asset numbers from 1,073,741,824 up are Pinky's own numbers for
+  the files a game carries, so an image with such a number has no **Choose File...**: skip it, add the picture in the
+  Game Explorer afterwards and point the properties at it.
 * You can skip any other asset here. Once the place is open, add sounds and meshes in the Game Explorer,
   export animations from the Animation Editor and point the properties at them (see
   [A game's content](content.md)).
