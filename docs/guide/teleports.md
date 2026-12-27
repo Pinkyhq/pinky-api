@@ -34,7 +34,8 @@ player.OnTeleport:Connect(function(state, placeId)
 end)
 ```
 
-A failed attempt is tried again up to five times before `Failed` is reported. The server's log says why.
+A failed attempt is tried again up to five times before `Failed` is reported, which takes about four seconds. The
+server's log says why. A player makes one teleport at a time: another one started meanwhile is ignored without a message.
 
 ## Reserved servers
 
@@ -63,7 +64,28 @@ TeleportService.LocalPlayerArrivedFromTeleport:Connect(function(screen, data)
 end)
 ```
 
-`TeleportService:GetLocalPlayerTeleportData()` returns the data at any later time.
+`TeleportService:GetLocalPlayerTeleportData()` returns the data at any later time. Once the player starts another teleport
+it returns the data of that one, even if the teleport fails.
+
+The screen you pass is handed over at the destination. To cover the way out as well, show it before you leave:
+
+```lua
+local TeleportService = game:GetService("TeleportService")
+local LOBBY = 1234 -- the place ID of another game
+local player = game.Players.LocalPlayer
+local screen = script.Parent -- a ScreenGui with its Enabled off
+
+player.OnTeleport:Connect(function(state)
+	if state == Enum.TeleportState.Failed then
+		screen.Enabled = false
+	end
+end)
+screen.Enabled = true
+TeleportService:Teleport(LOBBY, player, {coins = 25}, screen)
+```
+
+A `ScreenGui` starts below the top bar. A frame that covers the whole picture is 36 pixels taller and starts at -36. Set
+the `DisplayOrder` of the screen higher than that of your other interface.
 
 **Do not trust this data on the server.** It travels with the player's computer, and so does the name of the spawn, so a
 cheater can change both. Keep coins, items and progress in a data store instead.
@@ -79,5 +101,5 @@ cheater can change both. Keep coins, items and progress in a data store instead.
   it was last used. Each place can have up to 100 reserved servers at a time.
 * Players let into a reserved server have 60 seconds to go there, while they stay in the server that sent them.
 * `GetPlayerPlaceInstanceAsync` finds only players in the same server.
-* A player can start five teleports at once, then one every three seconds.
+* A server lets a player start five teleports in a row, then one every three seconds.
 * Teleports do not work in the editor's play tests.
