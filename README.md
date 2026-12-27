@@ -21,6 +21,8 @@ All pages are Markdown files. You can read them directly without building anythi
   what a game does when a file is missing.
 * [Services](docs/guide/services.md): what each service gives a game's scripts on Playbay, and player and place
   numbers.
+* [Teleports](docs/guide/teleports.md): moving players between places and servers, reserved servers, and data that
+  travels with a player.
 * [Limits](docs/guide/limits.md): script source size, Lua memory and running time.
 * [Importing place and model files](docs/guide/importing.md): opening place and model files from other tools in
   Pinky's editor, the import steps, what comes across, and inserting script files.

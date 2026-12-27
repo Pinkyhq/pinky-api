@@ -88,6 +88,6 @@ replacement can remove a value.
 | `event CharacterRemoving(Instance character)` | Fires right before a player's character is removed. |  |
 | `event Chatted(string message, Instance recipient)` | Fires when the player sends a chat message. |  |
 | `event Idled(double time)` | Fires on the client when an idle check finds more than 120 seconds without input. Checks repeat every 30 seconds. |  |
-| `event OnTeleport(TeleportState teleportState, int placeId, string spawnName)` | Reports changes in a teleport attempt, including failure. | See [Services](../../guide/services.md) |
+| `event OnTeleport(TeleportState teleportState, int placeId, string spawnName)` | Reports changes in a teleport attempt, including failure. | See [Teleports](../../guide/teleports.md) |
 
 Inherited members are listed on [Instance](Instance.md).
