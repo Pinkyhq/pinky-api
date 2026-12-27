@@ -7,13 +7,16 @@ All pages are Markdown files. You can read them directly without building anythi
 
 ## Quick start
 
-1. Read [Scripts and where they run](docs/guide/scripts.md) to choose a script type and where to put it.
-2. Look up [Part](docs/reference/classes/Part.md). Its own table lists `Shape`. Follow the link to
+1. Make [your first game](docs/guide/first-game.md) in the editor, from an empty place to a published game.
+2. Read [Scripts and where they run](docs/guide/scripts.md) to choose a script type and where to put it.
+3. Look up [Part](docs/reference/classes/Part.md). Its own table lists `Shape`. Follow the link to
    [BasePart](docs/reference/classes/BasePart.md) for inherited properties such as `Size`.
-3. Check the **Scripts** column for read and write access and **Notes** for restrictions.
+4. Check the **Scripts** column for read and write access and **Notes** for restrictions.
 
 ## Guide
 
+* [Your first game](docs/guide/first-game.md): opening the editor, a part and a script, playing, saving, publishing,
+  the private test and going public.
 * [Scripts and where they run](docs/guide/scripts.md): which scripts run in the room and on players' computers,
   what players receive, filtering, remote events and functions, data stores, player data, and what a player's
   computer moves.
