@@ -78,7 +78,7 @@ place holds at most 32 MiB.
 
 The editor packs the game for you: there is no manifest to write. Playbay then asks you to confirm. A new version still
 has to be built, approved and tested, so the editor says that it was sent, but is not published yet.
-**File > Published Projects...** lists your games with their states:
+**File > My Games...** lists your games with their states:
 
 | State | Meaning |
 |---|---|
@@ -95,15 +95,15 @@ have up to 100 Pinky games.
 Publishing the same place again updates its game; every new version is approved and tested like the first.
 **Publish to Pinky As...** lets you choose another of your games or create a new one.
 
-Before others can play a game, Playbay needs a clean private test of its newest release. In **File > Published
-Projects...**, press **Test...** on the game's row: Playbay opens a private room of the game in place of the editor. Play
-a little and send one chat message (press `/`, type a word, press Enter): moving and clicking alone do not count. A test
-passes when the room runs without an error and within Playbay's limits. Open the editor again, and the row reads
-"Test passed". Test... is refused while two of your private rooms are open; a room closes 10 minutes after the last
-action in it. A game is published once it is approved and its test has passed; if it was approved before the test
-passed, press **Go Public**.
+Before others can play a game, Playbay needs a clean private test of its newest release. In **File > My Games...**,
+press **Test...** on the game's row: Playbay opens a private room of the game in place of the editor. Play a little and
+send one chat message (press `/`, type a word, press Enter): moving and clicking alone do not count. A test passes when
+the room runs without an error and within Playbay's limits. Open the editor again, and the row reads "Test passed".
+Test... is refused while two of your private rooms are open; a room closes 10 minutes after the last action in it. A
+game is published once it is approved and its test has passed; if it was approved before the test passed, press **Go
+Public**.
 
-Once a version is published, Published Projects shows the game's address with **Copy Link**. An Unlisted game is played
+Once a version is published, My Games shows the game's address with **Copy Link**. An Unlisted game is played
 through that link, which makes it the way to test a game with friends.
 
 When a test or going public runs over a limit, **Details** names the limit, what Playbay measured and what your own
