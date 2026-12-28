@@ -84,6 +84,7 @@ has to be built, approved and tested, so the editor says that it was sent, but i
 |---|---|
 | Waiting to build, Building | Playbay is building the game |
 | The build failed | The build stopped; the reason follows |
+| Not sent for review | The version was uploaded without being sent to the Pinky team |
 | Waiting for review | The version waits for the Pinky team's approval |
 | Rejected | The version was not approved; the reason follows |
 | Approved (private) | Approved, and kept to you because its visibility is Private |
