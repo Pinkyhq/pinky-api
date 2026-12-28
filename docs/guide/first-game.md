@@ -96,9 +96,11 @@ Publishing the same place again updates its game; every new version is approved 
 **Publish to Pinky As...** lets you choose another of your games or create a new one.
 
 Before others can play a game, Playbay needs a clean private test of its newest release. In **File > Published
-Projects...**, press **Test...** on the game's row: Playbay opens a private room of the game, where one move or click is
-enough. A test passes when the room runs without an error and within Playbay's limits, and the row then reads
-"Test passed". A game is published once it is approved and its test has passed; if it was approved before the test
+Projects...**, press **Test...** on the game's row: Playbay opens a private room of the game in place of the editor. Play
+a little and send one chat message (press `/`, type a word, press Enter): moving and clicking alone do not count. A test
+passes when the room runs without an error and within Playbay's limits. Open the editor again, and the row reads
+"Test passed". Test... is refused while two of your private rooms are open; a room closes 10 minutes after the last
+action in it. A game is published once it is approved and its test has passed; if it was approved before the test
 passed, press **Go Public**.
 
 Once a version is published, Published Projects shows the game's address with **Copy Link**. An Unlisted game is played
