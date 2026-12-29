@@ -7,6 +7,10 @@ class. The **Scripts** column gives access for game scripts. Properties marked *
 the editor's Properties panel. Only editor plugins can read properties marked **plugin only**.
 The **Notes** column explains restrictions.
 
+Each row in an **Events** table describes a [signal](types/RBXScriptSignal.md). Use `Connect` to listen
+and keep the [connection](types/RBXScriptConnection.md) to stop listening later. Use `Wait` to wait for
+one event. For arguments such as `TeleportState`, see [Enums](types/Enums.md).
+
 `Tuple` means a sequence of separate return values. An enum lists the named values a setting or argument
 can take. Some features that use those values are unavailable.
 
@@ -550,11 +554,14 @@ can take. Some features that use those values are unavailable.
 - [Color3](types/Color3.md)
 - [ColorSequence](types/ColorSequence.md)
 - [ColorSequenceKeypoint](types/ColorSequenceKeypoint.md)
+- [Enums](types/Enums.md)
 - [Faces](types/Faces.md)
 - [NumberRange](types/NumberRange.md)
 - [NumberSequence](types/NumberSequence.md)
 - [NumberSequenceKeypoint](types/NumberSequenceKeypoint.md)
 - [PhysicalProperties](types/PhysicalProperties.md)
+- [RBXScriptConnection](types/RBXScriptConnection.md)
+- [RBXScriptSignal](types/RBXScriptSignal.md)
 - [Ray](types/Ray.md)
 - [Rect](types/Rect.md)
 - [Region3](types/Region3.md)

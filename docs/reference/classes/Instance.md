@@ -29,7 +29,7 @@ Not creatable
 | `Instance FindFirstChildOfClass(string className)` | Returns the first child with the exact class name. |  |
 | `Instance FindFirstChildWhichIsA(string className, bool recursive)` | Returns the first child of the given class or one of its subclasses. |  |
 | `Objects GetChildren()` | Returns an array containing all of the instance's children. |  |
-| `Array GetDescendants()` | Returns an array containing all of the descendants of the instance. |  |
+| `Array GetDescendants()` | Raises `Instance:GetDescendants() isn't enabled yet`. To visit all descendants, call `GetChildren()` on the instance and repeat for each child. | Not available |
 | `string GetFullName()` | Returns a string describing the instance's ancestry. |  |
 | `EventInstance GetPropertyChangedSignal(string property)` | Returns a signal that fires when the named property changes. |  |
 | `bool IsA(string className)` | Returns whether this instance belongs to the named class or a subclass of it. |  |

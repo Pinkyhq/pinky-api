@@ -26,8 +26,8 @@ Inherits: [Part](Part.md) › [FormFactorPart](FormFactorPart.md) › [BasePart]
 | --- | --- | --- |
 | `event Equipped(Instance humanoid, Instance skateboardController)` | Fires when the skateboard is equipped. |  |
 | `event MoveStateChanged(MoveState newState, MoveState oldState)` | Fires when the `SkateboardPlatform`'s `SkateboardPlatform.ControllingHumanoid` changes the force being used on the `SkateboardPlatform`. |  |
-| `event RemoteCreateMotor6D(Instance humanoid)` | Requests a motor joint between the rider and the board. |  |
-| `event RemoteDestroyMotor6D()` | Requests removal of the motor joint between the rider and the board. |  |
+| `event RemoteCreateMotor6D(Instance humanoid)` | Requests a motor joint between the rider and the board. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
+| `event RemoteDestroyMotor6D()` | Requests removal of the motor joint between the rider and the board. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
 | `event Unequipped(Instance humanoid)` | Fires whenever the skateboard is unequipped. |  |
 | `event equipped(Instance humanoid, Instance skateboardController)` | Another name for `Equipped`. | Deprecated: use Equipped |
 | `event unequipped(Instance humanoid)` | Another name for `Unequipped`. | Deprecated: use Unequipped |

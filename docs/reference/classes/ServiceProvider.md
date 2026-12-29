@@ -11,7 +11,7 @@ Not creatable
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `Instance FindService(string className)` | Returns the requested service if it already exists. |  |
-| `Instance GetService(string className)` | Returns the service with the requested class name, creating it if it does not exist. |  |
+| `Instance GetService(string className)` | Returns the named service, creating it if needed. For game scripts, `NetworkClient` and `NetworkServer` must already exist or the call raises an error. Use `FindService` to check first. |  |
 | `Instance getService(string className)` | Another name for `GetService`. | Deprecated: use GetService |
 | `Instance service(string className)` | Another name for `GetService`. | Deprecated: use GetService |
 

@@ -40,7 +40,7 @@ Inherits: [Instance](Instance.md)
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `event OnClearRequested()` | Signals a request to clear the emitter's particles. |  |
-| `event OnEmitRequested(int particleCount)` | Signals a request to emit the specified number of particles. |  |
+| `event OnClearRequested()` | Signals a request to clear the emitter's particles. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
+| `event OnEmitRequested(int particleCount)` | Signals a request to emit the specified number of particles. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
 
 Inherited members are listed on [Instance](Instance.md).

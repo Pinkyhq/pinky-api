@@ -34,8 +34,11 @@ player.OnTeleport:Connect(function(state, placeId)
 end)
 ```
 
-A failed attempt is tried again up to five times before `Failed` is reported, which takes about four seconds. The
-server's log says why. A player makes one teleport at a time: another one started meanwhile is ignored without a message.
+The fifth failure ends the teleport with `Failed`. Five immediate failures take about four seconds. Waiting replies
+don't count. An error can end the teleport sooner. Check the server's log for the reason.
+
+While a teleport is in progress, a second call from a LocalScript still checks the data and can raise an error.
+If the data passes the checks, it replaces the local copy. The first trip keeps its own data and no second trip starts.
 
 ## Reserved servers
 
@@ -64,8 +67,11 @@ TeleportService.LocalPlayerArrivedFromTeleport:Connect(function(screen, data)
 end)
 ```
 
-`TeleportService:GetLocalPlayerTeleportData()` returns the data at any later time. Once the player starts another teleport
-it returns the data of that one, even if the teleport fails.
+`TeleportService:GetLocalPlayerTeleportData()` returns the arrival data or `nil`. Read it before making another
+local teleport call. The new data stays readable even if the trip fails.
+
+Settings saved with `SetTeleportSetting` stay on the current client or server. They don't follow the player.
+To send a value with the player, include it in `teleportData`.
 
 The screen you pass is handed over at the destination. To cover the way out as well, show it before you leave:
 
@@ -99,7 +105,9 @@ cheater can change both. Keep coins, items and progress in a data store instead.
 * `LocalPlayerArrivedFromTeleport` hands over the screen and data only between places of the same creator.
 * You can reserve servers only for your own places, and a code works only in your own games. It stops working 24 hours after
   it was last used. Each place can have up to 100 reserved servers at a time.
-* Players let into a reserved server have 60 seconds to go there, while they stay in the server that sent them.
-* `GetPlayerPlaceInstanceAsync` finds only players in the same server.
+* Admission to a reserved server lasts up to 60 seconds. It ends if the player leaves the sending room.
+  That room keeps only the latest 64 admissions. One admission can cover several players.
+* Call `GetPlayerPlaceInstanceAsync` on the server. It raises an error if the player isn't in that server.
+  Use `pcall` if the player may have left.
 * A server lets a player start five teleports in a row, then one every three seconds.
 * Teleports do not work in the editor's play tests.

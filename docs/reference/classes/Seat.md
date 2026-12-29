@@ -15,7 +15,7 @@ Inherits: [Part](Part.md) › [FormFactorPart](FormFactorPart.md) › [BasePart]
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `event RemoteCreateSeatWeld(Instance humanoid)` | Requests a weld between the seat and the character. |  |
-| `event RemoteDestroySeatWeld()` | Requests removal of the weld holding the character in the seat. |  |
+| `event RemoteCreateSeatWeld(Instance humanoid)` | Requests a weld between the seat and the character. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
+| `event RemoteDestroySeatWeld()` | Requests removal of the weld holding the character in the seat. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
 
 Inherited members are listed on [Part](Part.md), [FormFactorPart](FormFactorPart.md), [BasePart](BasePart.md), [PVInstance](PVInstance.md), [Instance](Instance.md).

@@ -48,10 +48,12 @@ raise, with the script and line.
 
 ## Save
 
-**File > Save** (Ctrl+S) downloads the place as `Place1.pinky` and keeps a copy in this browser's list. Pinky is
-updated from time to time, and each update starts with an empty list, so the downloaded file is the one to keep: open
-it again with **Open from File**. **Save to File** downloads the same kind of file, and **Save to Folder...** downloads
-the whole project (the place, its scripts and its own files) as a ZIP archive.
+**File > Save** (Ctrl+S) downloads the place as `Place1.pinky` and keeps a copy in this browser's list. Keep the
+downloaded file. Each Pinky update starts with an empty list. **Open from File** opens the download as a new
+project without the link to your published game.
+
+**Save to File** downloads the same kind of file. **Save to Folder...** downloads the whole project (the place,
+its scripts and its own files) as a ZIP archive.
 
 ## Publish
 
@@ -93,7 +95,8 @@ has to be built, approved and tested, so the editor says that it was sent, but i
 Playbay's public search shows Public games only; Private and Unlisted games are left out of it. Each account can
 have up to 100 Pinky games.
 
-Publishing the same place again updates its game; every new version is approved and tested like the first.
+**Publish to Pinky** updates the game linked to this browser project. After opening a downloaded file, choose
+your existing game instead of **(Create new game)** to update it. Each new version needs approval and testing.
 **Publish to Pinky As...** lets you choose another of your games or create a new one.
 
 Before others can play a game, Playbay needs a clean private test of its newest release. In **File > My Games...**,

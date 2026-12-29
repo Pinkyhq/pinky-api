@@ -12,11 +12,11 @@ Service
 | Name | Type | Scripts | Description | Notes |
 | --- | --- | --- | --- | --- |
 | AreScriptStartsReported | bool | read and write | Whether to report when scripts start. |  |
-| DefaultWaitTime | double | read and write | The default delay for a call to `wait`. |  |
-| GcFrequency | int | read and write | How often the garbage collector runs. |  |
-| GcLimit | int | read and write | The limit used to schedule garbage collection. |  |
-| GcPause | int | read and write | Controls how much memory can grow between collection cycles. |  |
-| GcStepMul | int | read and write | Controls how much work the collector performs at each step. |  |
-| WaitingThreadsBudget | float | read and write | The time budget for resuming waiting scripts. |  |
+| DefaultWaitTime | double | read and write | Stores a value but does not affect `wait()`. With no argument, `wait()` pauses for at least 0.03 seconds. |  |
+| GcFrequency | int | read and write | Stores a value but does not change garbage collection. |  |
+| GcLimit | int | read and write | Stores a value but does not change garbage collection. |  |
+| GcPause | int | read and write | Stores a value but does not change garbage collection. |  |
+| GcStepMul | int | read and write | Stores a value but does not change garbage collection. |  |
+| WaitingThreadsBudget | float | read and write | Stores a value but does not change when waiting scripts resume. |  |
 
 Inherited members are listed on [Instance](Instance.md).

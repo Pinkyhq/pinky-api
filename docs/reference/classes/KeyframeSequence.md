@@ -16,7 +16,7 @@ Inherits: [Instance](Instance.md)
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `void AddKeyframe(Instance keyframe)` | Adds a `Keyframe` to the `KeyframeSequence` by parenting it to the `KeyframeSequence`. |  |
-| `Objects GetKeyframes()` | Returns an array of the sequence's keyframes. |  |
+| `Objects GetKeyframes()` | Returns all direct children. Use `child:IsA("Keyframe")` to pick out the keyframes. |  |
 | `void RemoveKeyframe(Instance keyframe)` | This method removes a `Keyframe` from the `KeyframeSequence` by setting its parent to `nil`. |  |
 
 Inherited members are listed on [Instance](Instance.md).

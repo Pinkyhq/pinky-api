@@ -12,7 +12,7 @@ What each service gives a game's scripts on Playbay. Unless a line names the edi
 | MarketplaceService | Nothing can be bought yet, so a purchase prompt fails and `ProcessReceipt` is never called. `PlayerOwnsAsset` returns `false` for guests and fails for signed-in players in the room. For assets, `GetProductInfo` can look up the current place on a player's computer or an avatar item in a room with the avatar catalog. `GetDeveloperProductsAsync` and GamePassService's `PlayerHasPass` fail. |
 | BadgeService | Badges cannot be awarded yet: `AwardBadge` and `UserHasBadge` return `false`. |
 | Friends and groups | `IsFriendsWith` is true for two signed-in players in the same room who are friends on Playbay, and false for anyone else, a player in another room included; in the editor's play tests it is always false. `IsBestFriendsWith` and `IsInGroup` return `false`; `GetRankInGroup` returns `0` and `GetRoleInGroup` returns `"Guest"`. Friend lists (`GetFriendsAsync`, `GetFriendsOnline`) and GroupService's lookups fail. |
-| Player names and avatars | In the room, `GetNameFromUserIdAsync` returns a signed-in player's display name from when they last joined a Pinky game. An unknown number gives `Players:GetNameFromUserId() failed because of an unknown error.` The lookup fails on the client and in editor play tests. In the room `GetCharacterAppearanceAsync` gives a model of what a signed-in player wears, whether they are here or not. `GetUserIdFromNameAsync` and `GetUserThumbnailAsync` fail. |
+| Player names and avatars | In the room, `GetNameFromUserIdAsync` returns a signed-in player's display name from when they last joined a Pinky game. An unknown number gives `Players:GetNameFromUserId() failed because of an unknown error.` The lookup fails on the client and in editor play tests. In the room `GetCharacterAppearanceAsync` gives a model of what a signed-in player wears, whether they are here or not. `GetUserIdFromNameAsync` fails. On the server or client, `GetUserThumbnailAsync` returns a picture address and `true`. Assign the address to `ImageLabel.Image`. |
 | Places and assets | Places cannot be saved or created from scripts: `game:SavePlace`, AssetService's `SavePlaceAsync` and `CreatePlaceAsync` fail, and their errors say `Place saving is not available in this game`. AssetService's other lookups and KeyframeSequenceProvider's `GetAnimations` fail. |
 | PointsService | In the room, `AwardPoints` changes a signed-in player's game and total points by a nonzero amount. The award must reach the room during play or less than 60 seconds after the player leaves. `GetGamePointBalance` and `GetPointBalance` read the two balances. These three calls fail in editor play tests. `GetAwardablePoints` always returns `2147483647`. |
 | Chat filtering | Playbay's filter replaces filtered characters with `#`. In the editor, text comes back unchanged. |
@@ -28,7 +28,9 @@ as **Not on Playbay yet**.
 
 ## Players and places
 
-* A signed-in player's `UserId` is the player number Playbay gives them, the same in every Pinky game. A guest is
-  named `Guest <n>` and has the `UserId` `-<n>`.
-* `game.PlaceId` and `game.CreatorId` are the numbers Playbay gives the game. In the editor's play tests the player
-  is named `Player`, with `UserId` 0, and `game.PlaceId` is 0.
+* When Playbay gives a player a number for the Pinky family of games, that number is their `UserId` across
+  those games. Without it, even a positive `UserId` can be local to one room.
+* A guest is named `Guest <n>` and has the `UserId` `-<n>`.
+* `game.PlaceId` and `game.CreatorId` are the numbers Playbay gives the game.
+* In the editor, **Play** names the player `Player`. A separate test names the players `Player1`, `Player2` and
+  so on. In both tests, each player's `UserId` and `game.PlaceId` are 0.

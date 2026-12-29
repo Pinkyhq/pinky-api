@@ -15,7 +15,7 @@ Inherits: [Instance](Instance.md)
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `void AddPose(Instance pose)` | Adds a `Pose` to the `Keyframe` by parenting it to the keyframe. |  |
-| `Objects GetPoses()` | Returns an array of the poses in this keyframe. |  |
+| `Objects GetPoses()` | Returns all direct children. Use `child:IsA("Pose")` to pick out the poses. |  |
 | `void RemovePose(Instance pose)` | Removes a `Pose` from the `Keyframe` by setting its `Instance.Parent` to `nil`. |  |
 
 Inherited members are listed on [Instance](Instance.md).

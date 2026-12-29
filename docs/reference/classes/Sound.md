@@ -14,10 +14,10 @@ Inherits: [Instance](Instance.md)
 | IsPlaying | bool | read only | Whether the sound is playing. |  |
 | Looped | bool | read and write | Sets whether or not the `Sound` repeats once it has finished playing. |  |
 | MaxDistance | float | read and write | The upper distance limit in studs for the sound's volume falloff. |  |
-| MinDistance | float | read and write | The distance in studs at which a positional sound starts to fade. | Deprecated: use MinDistance |
-| Pitch | float | read and write | Sets how high pitched and fast a `Sound` is when it is played. | Deprecated: use Pitch |
+| MinDistance | float | read and write | The distance in studs at which a positional sound starts to fade. | Deprecated: use EmitterSize |
+| Pitch | float | read and write | Sets how high pitched and fast a `Sound` is when it is played. | Deprecated: use PlaybackSpeed |
 | PlayOnRemove | bool | read and write | When `true`, the `Sound` will play when it is removed from the game. |  |
-| PlaybackLoudness | double | read only | A number between `0` and `1000` indicating how loud the `Sound` is playing back. |  |
+| PlaybackLoudness | double | read only | The average of the channels' root mean square (RMS) levels multiplied by 1,000. With no samples the value is `0`. Amplified sounds can exceed 1,000. |  |
 | PlaybackSpeed | float | read and write | Determines the speed at which a `Sound` will play, with higher values causing the sound to play faster and at a higher pitch. |  |
 | Playing | bool | read and write | Indicates whether the `Sound` is playing. |  |
 | RollOffMode | RollOffMode | read and write | Determines how a positional sound fades with distance. |  |

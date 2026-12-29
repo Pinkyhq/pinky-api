@@ -56,7 +56,7 @@ Every script reaches these names without a prefix.
 | --- | --- | --- |
 | `table _G` | A table that is shared between all scripts of the same context level. |  |
 | `string _VERSION` | The interpreter's version string. |  |
-| `Enums Enum` | Provides access to enum types and their items. |  |
+| `Enums Enum` | Gives access to [enum types and their items](../types/Enums.md). |  |
 | `Instance game` | The `DataModel` at the root of the place's object tree. | Also `Game` (deprecated) |
 | `Instance script` | The script or module executing this code. |  |
 | `table shared` | A table shared between all code running at the same execution context level. |  |

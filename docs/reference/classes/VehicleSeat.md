@@ -24,7 +24,7 @@ Inherits: [BasePart](BasePart.md) › [PVInstance](PVInstance.md) › [Instance]
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `event RemoteCreateSeatWeld(Instance humanoid)` | Requests a weld between the driver and the seat. |  |
-| `event RemoteDestroySeatWeld()` | Requests removal of the weld holding the driver in the seat. |  |
+| `event RemoteCreateSeatWeld(Instance humanoid)` | Requests a weld between the driver and the seat. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
+| `event RemoteDestroySeatWeld()` | Requests removal of the weld holding the driver in the seat. | Not available to game scripts. `Connect` returns a disconnected connection and `Wait` never resumes. |
 
 Inherited members are listed on [BasePart](BasePart.md), [PVInstance](PVInstance.md), [Instance](Instance.md).

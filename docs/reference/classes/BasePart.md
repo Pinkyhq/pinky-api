@@ -54,7 +54,7 @@ Not creatable
 | RotVelocity | Vector3 | read and write | The part's angular velocity in radians per second. |  |
 | Rotation | Vector3 | read and write | The rotation of the part in degrees for the three axes. |  |
 | Size | Vector3 | read and write | The dimensions of the part along its local X, Y, and Z axes. |  |
-| SpecificGravity | float | read only | The ratio of the part's density to the density of water. | Deprecated: use SpecificGravity |
+| SpecificGravity | float | read only | The density from the part's custom physical properties, or from its material if it has no custom properties. | Deprecated |
 | TopParamA | float | read and write | The first surface parameter for the top face of the part. |  |
 | TopParamB | float | read and write | The second surface parameter for the top face of the part. |  |
 | TopSurface | SurfaceType | read and write | The surface type for the top face of the part. |  |

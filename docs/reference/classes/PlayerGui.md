@@ -18,8 +18,8 @@ Not creatable
 
 | Signature | Description | Notes |
 | --- | --- | --- |
-| `float GetTopbarTransparency()` | Returns the transparency of the Topbar. |  |
-| `void SetTopbarTransparency(float transparency)` | Sets the transparency of the top bar. |  |
+| `float GetTopbarTransparency()` | Returns the top bar's transparency. The default is `0.5`. | LocalScript only. The `PlayerGui` must be a descendant of `game`. |
+| `void SetTopbarTransparency(float transparency)` | Values below `0.25` set the transparency to `0`. Values of `0.25` or more set it to `0.5`. Nonfinite values have no effect. | LocalScript only. The `PlayerGui` must be a descendant of `game`. |
 
 ## Events
 

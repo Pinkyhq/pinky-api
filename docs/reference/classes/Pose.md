@@ -19,7 +19,7 @@ Inherits: [Instance](Instance.md)
 | Signature | Description | Notes |
 | --- | --- | --- |
 | `void AddSubPose(Instance pose)` | Adds a sub `Pose` to the `Pose` by parenting it. |  |
-| `Objects GetSubPoses()` | Returns an array containing all sub `Pose` that have been added to a `Pose`. |  |
+| `Objects GetSubPoses()` | Returns all direct children. Use `child:IsA("Pose")` to pick out the poses. |  |
 | `void RemoveSubPose(Instance pose)` | Removes a sub `Pose` from the `Pose` by parenting it to `nil`. |  |
 
 Inherited members are listed on [Instance](Instance.md).

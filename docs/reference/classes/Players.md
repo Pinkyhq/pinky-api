@@ -31,7 +31,7 @@ Service · Not creatable
 | `Instance GetPlayerFromCharacter(Instance character)` | Returns the `Player` whose `Player.Character` matches the given instance, or `nil` if one cannot be found. |  |
 | `Objects GetPlayers()` | Returns a list of connected players. |  |
 | `int GetUserIdFromNameAsync(string userName)` | Requests the user ID for an account name. | [Not on Playbay yet](../../guide/services.md); Yields |
-| `Tuple GetUserThumbnailAsync(int userId, ThumbnailType thumbnailType, ThumbnailSize thumbnailSize)` | Requests an image of the player at the specified size. | [Not on Playbay yet](../../guide/services.md); Yields |
+| `Tuple GetUserThumbnailAsync(int userId, ThumbnailType thumbnailType, ThumbnailSize thumbnailSize)` | On the server or client, returns a picture address and `true` without waiting for the picture to load. Assign the address to `ImageLabel.Image`. |  |
 | `Instance getPlayerFromCharacter(Instance character)` | Another name for `GetPlayerFromCharacter`. | Deprecated: use GetPlayerFromCharacter |
 | `Objects getPlayers()` | Another name for `GetPlayers`. | Deprecated: use GetPlayers |
 | `Instance playerFromCharacter(Instance character)` | Another name for `GetPlayerFromCharacter`. | Deprecated: use GetPlayerFromCharacter |
