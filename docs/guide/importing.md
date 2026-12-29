@@ -94,7 +94,8 @@ A `.rbxm` or `.rbxmx` model goes through the same four steps, titled **Import Mo
 The inserted model is selected, and the images you supplied draw on it. If a model holds a single Tool and you
 insert it into Workspace, the editor asks: "Put this tool into the starter pack (otherwise drop into the 3d view)?"
 
-The editor's own model files (`.pinkymodel`) insert directly, without the steps.
+The editor's own model files (`.pinkymodel`) insert directly, without the steps. The editor reads the scripts'
+sources only: a script that a file holds without its source arrives empty.
 
 ## Insert a script file
 
