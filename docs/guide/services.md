@@ -16,7 +16,7 @@ What each service gives a game's scripts on Playbay. Unless a line names the edi
 | Places and assets | Places cannot be saved or created from scripts: `game:SavePlace`, AssetService's `SavePlaceAsync` and `CreatePlaceAsync` fail, and their errors say `Place saving is not available in this game`. AssetService's other lookups and KeyframeSequenceProvider's `GetAnimations` fail. |
 | PointsService | In the room, `AwardPoints` changes a signed-in player's game and total points by a nonzero amount. The award must reach the room during play or less than 60 seconds after the player leaves. `GetGamePointBalance` and `GetPointBalance` read the two balances. These three calls fail in editor play tests. `GetAwardablePoints` always returns `2147483647`. |
 | Chat filtering | Playbay's filter replaces filtered characters with `#`. In the editor, text comes back unchanged. |
-| Chat from a LocalScript | `SayMessageRequest` sends a line only after the player typed in a text box and left it with a key, click or touch. Each time they do sends one line at most. |
+| Chat from a LocalScript | `SayMessageRequest` sends a line only if the player typed or pasted its letters into a text box since the last line. Words a script adds itself are refused, apart from `/t ` and `/w <player name> ` at the start. |
 
 A call that fails because its service is not on Playbay names the service: `InsertService is not available in this
 game`, or the method's own error with that text inside it, for example `MarketplaceService:getProductInfo() failed
