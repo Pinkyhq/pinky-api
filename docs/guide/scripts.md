@@ -80,10 +80,10 @@ to work with a player's data for this game. LocalScripts cannot use these method
   `WaitForDataReady` waits for that; until then every Save and Load method fails with
   `Data for player not yet loaded, wait for DataReady`. A player whose data cannot be
   read starts with none, and nothing they save in that visit replaces what is stored.
-* The room writes the player's nonempty data after `Players.PlayerRemoving` runs. Changes made in that event
-  count toward the save.
-* Saving `0`, `false` or an empty string removes the key from memory. If this clears the last entry, the room
-  skips the write and previously saved data can return on the next visit.
+* The room writes the player's data after `Players.PlayerRemoving` runs. Changes made in that event count toward
+  the save.
+* Saving `0`, `false` or an empty string removes the key. If this clears the last entry, the room saves that the
+  player has no data, so old values don't return on the next visit.
 * `Player.DataComplexity` measures the cost of the values in memory. The default limit is 45,000 units.
   **A failed replacement can lose the old value.** The room removes the old entry before checking the new
   cost. If the new value exceeds the limit, the key stays absent and a later save can persist that change.
