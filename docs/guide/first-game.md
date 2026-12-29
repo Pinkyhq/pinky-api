@@ -63,7 +63,7 @@ its scripts and its own files) as a ZIP archive.
 |---|---|
 | Name | The game's name, up to 80 characters |
 | Description | Up to 2,000 characters; the name is used when it is empty |
-| Cover Image | A PNG or JPEG picture of at least 1280 by 720 pixels, up to 16 MiB and 16 million pixels |
+| Cover Image | A PNG or JPEG picture of at least 1280 by 720 pixels, up to 16 MiB and 16 million pixels. Lists of games show the square in its middle, so keep a title there |
 | Cover Description | What the picture shows, for players who cannot see it, up to 200 characters |
 | Picture Rights | My own picture, CC0, CC BY 4.0, MIT or Licensed to me; the last three need an Attribution |
 | Genre | One of the 15 genres |
@@ -111,4 +111,4 @@ Once a version is published, My Games shows the game's address with **Copy Link*
 through that link, which makes it the way to test a game with friends.
 
 When a test or going public runs over a limit, **Details** names the limit, what Playbay measured and what your own
-last play test of that version measured. **Server Errors** lists the errors and warnings the game's rooms printed.
+last play test of that version measured. **Server Errors and Warnings** lists what the game's rooms printed.
